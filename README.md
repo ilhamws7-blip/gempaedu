@@ -54,7 +54,7 @@ Lalu buka `http://localhost:8080/`.
 
 ## Akun Demo Admin
 
-- **Username:** `admin` atau `ilham.wijaya@kampus.ac.id`
+- **Username:** `admin` atau `ilhmwjy13@gmail.com`
 - **Password:** `admin123`
 
 Login demo disimulasikan di browser. Sesi disimpan selama 8 jam.

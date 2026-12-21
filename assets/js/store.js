@@ -18,9 +18,9 @@
 
   var DEMO_USER = {
     username: "admin",
-    email: "ilham.wijaya@kampus.ac.id",
+    email: "ilhmwjy13@gmail.com",
     password: "admin123",
-    name: "Ilham Wijaya, M.Si."
+    name: "Ilham Wijaya S."
   };
 
   function clone(value) {

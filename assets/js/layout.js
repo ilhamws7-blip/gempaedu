@@ -116,9 +116,9 @@
             '<div>' +
               '<h3 class="font-display text-sm font-bold text-white">Kontak</h3>' +
               '<ul class="mt-4 space-y-3 text-sm text-slate-500">' +
-                '<li class="flex gap-2.5"><i data-lucide="mail" class="mt-0.5 h-4 w-4 flex-none text-sky-400"></i><a href="mailto:ilham.wijaya@kampus.ac.id" class="hover:text-white">ilham.wijaya@kampus.ac.id</a></li>' +
-                '<li class="flex gap-2.5"><i data-lucide="map-pin" class="mt-0.5 h-4 w-4 flex-none text-sky-400"></i><span>Gedung Sains Terpadu, Lantai 3<br>Bandung, Indonesia</span></li>' +
-                '<li class="flex gap-2.5"><i data-lucide="clock" class="mt-0.5 h-4 w-4 flex-none text-sky-400"></i><span>Senin–Jumat · 08.00–16.00 WIB</span></li>' +
+                '<li class="flex gap-2.5"><i data-lucide="mail" class="mt-0.5 h-4 w-4 flex-none text-sky-400"></i><a href="mailto:ilhmwjy13@gmail.com" class="hover:text-white">ilhmwjy13@gmail.com</a></li>' +
+                '<li class="flex gap-2.5"><i data-lucide="map-pin" class="mt-0.5 h-4 w-4 flex-none text-sky-400"></i><span>Universitas Nurul Huda<br>OKU Timur, Sumatra Selatan, Indonesia</span></li>' +
+                '<li class="flex gap-2.5"><i data-lucide="clock" class="mt-0.5 h-4 w-4 flex-none text-sky-400"></i><span>NIM 2484203003 · Pendidikan Fisika</span></li>' +
               "</ul>" +
               '<div class="mt-5 rounded-xl border border-amber-400/20 bg-amber-400/10 p-3 text-[11px] leading-relaxed text-amber-200/90">' +
                 '<strong class="font-bold text-amber-300">Darurat gempa?</strong> Ikuti prosedur resmi setempat dan hubungi 112. Situs ini adalah media edukasi.' +

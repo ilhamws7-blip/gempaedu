@@ -127,4 +127,4 @@ create index if not exists contact_created_idx      on public.contact_messages (
 -- ---------------------------------------------------------
 -- update auth.users set raw_user_meta_data =
 --   jsonb_set(coalesce(raw_user_meta_data, '{}'::jsonb), '{role}', '"admin"')
---   where email = 'ilham.wijaya@kampus.ac.id';
+--   where email = 'ilhmwjy13@gmail.com';

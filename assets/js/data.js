@@ -6,18 +6,18 @@
 
 window.GEMPA_DATA = {
   profile: {
-    name: "Ilham Wijaya, M.Si.",
+    name: "Ilham Wijaya S.",
     shortName: "Pak Ilham",
-    role: "Dosen Fisika",
+    role: "Mahasiswa Pendidikan Fisika",
     focus: "Fisika Kebencanaan & Seismologi",
     tagline: "Belajar gempa, siap menghadapi bencana.",
     headline: "Memahami getaran bumi lewat fisika, menyiapkan langkah lewat edukasi.",
-    bio: "Saya adalah dosen Fisika yang berfokus pada Fisika Kebencanaan dan Seismologi. Melalui penelitian, pengajaran, dan media pembelajaran interaktif, saya membantu mahasiswa dan masyarakat memahami energi gempa bumi serta langkah mitigasi yang tepat.",
+    bio: "Saya adalah mahasiswa Pendidikan Fisika yang berfokus pada Fisika Kebencanaan dan Seismologi. Melalui penelitian, pengajaran, dan media pembelajaran interaktif, saya membantu mahasiswa dan masyarakat memahami energi gempa bumi serta langkah mitigasi yang tepat.",
     bio2: "Saya percaya literasi kebencanaan bukan hanya milik para ahli. Dengan pendekatan fisika yang sederhana, visual, dan menyenangkan, setiap orang dapat memahami mengapa bumi bergetar dan apa yang harus dilakukan ketika guncangan datang.",
     quote: "Sains menjelaskan mengapa bumi berguncang; kesiapan menentukan apa yang terjadi setelahnya.",
-    email: "ilham.wijaya@kampus.ac.id",
-    office: "Gedung Sains Terpadu, Lantai 3, Ruang 312",
-    location: "Bandung, Indonesia",
+    email: "ilhmwjy13@gmail.com",
+    office: "Universitas Nurul Huda, OKU Timur",
+    location: "OKU Timur, Sumatra Selatan, Indonesia",
     availability: "Terbuka untuk kolaborasi riset, pengabdian masyarakat, dan pelatihan mitigasi sekolah.",
     socials: [
       { label: "Google Scholar", href: "#", icon: "graduation-cap" },
