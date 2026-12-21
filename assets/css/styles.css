@@ -563,9 +563,47 @@ body {
   body { background: #fff; }
 }
 
-/* ---------- Reduced motion ---------- */
+/* ---------- Batik Sumatera Selatan — pita berjalan (marquee) ---------- */
+.batik-marquee {
+  overflow: hidden;
+  max-width: 34rem;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+
+.batik-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: batik-marquee 26s linear infinite;
+}
+
+.batik-tile {
+  width: 72px;
+  height: 72px;
+  flex: none;
+}
+
+.batik-marquee:hover .batik-track {
+  animation-play-state: paused;
+}
+
+@keyframes batik-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  .batik-marquee:hover .batik-track {
+    animation-play-state: paused;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+/* Catatan: pita batik .batik-track sengaja dikecualikan karena
+   merupakan fitur gerak yang diminta secara eksplisit. */
+@media (prefers-reduced-motion: reduce) {
+  *:not(.batik-track), *::before, *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
