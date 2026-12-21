@@ -86,18 +86,18 @@
           '<div class="mt-2.5 space-y-0.5">' + nav + "</div>" +
         "</div>" +
 
-        '<div class="relative overflow-hidden rounded-2xl bg-[#04122b] p-5 text-white shadow-lg">' +
+        '<div class="relative overflow-hidden rounded-2xl border border-emerald-100 bg-gradient-to-br from-emerald-50 to-teal-50 p-5 shadow-lg">' +
           '<div class="hero-grid pointer-events-none absolute inset-0"></div>' +
-          '<div class="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-sky-500/20 blur-2xl"></div>' +
+          '<div class="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-teal-300/30 blur-2xl"></div>' +
           '<div class="relative">' +
             '<div class="flex items-center justify-between">' +
-              '<p class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-sky-300">Progres belajar</p>' +
-              '<i data-lucide="trending-up" class="h-4 w-4 text-amber-300"></i>' +
+              '<p class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-teal-600">Progres belajar</p>' +
+              '<i data-lucide="trending-up" class="h-4 w-4 text-amber-500"></i>' +
             "</div>" +
-            '<div class="mt-2 flex items-end gap-1.5"><span class="font-display text-3xl font-bold">' + pct + '%</span><span class="mb-1 text-[11px] text-slate-500">selesai</span></div>' +
-            '<div class="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10"><div class="h-full rounded-full bg-gradient-to-r from-amber-400 to-orange-500 transition-all duration-500" style="width:' + pct + '%"></div></div>' +
-            '<p class="mt-2.5 text-[11px] text-slate-500">' + done + " dari " + all.length + " materi</p>" +
-            (done > 0 ? '<button type="button" id="reset-progress" class="mt-3 inline-flex items-center gap-1 text-[10.5px] font-semibold text-slate-500 transition hover:text-white"><i data-lucide="rotate-ccw" class="h-3 w-3"></i>Reset progres</button>' : "") +
+            '<div class="mt-2 flex items-end gap-1.5"><span class="font-display text-3xl font-bold text-navy-900">' + pct + '%</span><span class="mb-1 text-[11px] text-slate-600">selesai</span></div>' +
+            '<div class="mt-3 h-1.5 overflow-hidden rounded-full bg-emerald-100"><div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-500" style="width:' + pct + '%"></div></div>' +
+            '<p class="mt-2.5 text-[11px] text-slate-600">' + done + " dari " + all.length + " materi</p>" +
+            (done > 0 ? '<button type="button" id="reset-progress" class="mt-3 inline-flex items-center gap-1 text-[10.5px] font-semibold text-slate-600 transition hover:text-emerald-700"><i data-lucide="rotate-ccw" class="h-3 w-3"></i>Reset progres</button>' : "") +
           "</div>" +
         "</div>" +
 

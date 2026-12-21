@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" width="600" height="720" role="img" aria-label="Ilustrasi Pak Ilham Wijaya">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0a2757"/>
-      <stop offset="0.55" stop-color="#071b3d"/>
+      <stop offset="0" stop-color="#065f46"/>
+      <stop offset="0.55" stop-color="#064e3b"/>
       <stop offset="1" stop-color="#04122b"/>
     </linearGradient>
     <linearGradient id="blazer" x1="0" y1="0" x2="1" y2="1">
@@ -26,8 +26,8 @@
       <stop offset="1" stop-color="#f59e0b"/>
     </linearGradient>
     <radialGradient id="glow" cx="0.5" cy="0.4" r="0.6">
-      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.35"/>
-      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="0" stop-color="#2dd4bf" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/>
     </radialGradient>
     <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
       <feGaussianBlur stdDeviation="18"/>
@@ -53,7 +53,7 @@
     <text x="470" y="205" font-size="20">v = √(μ/ρ)</text>
     <text x="66" y="520" font-size="20">λ = v/f</text>
   </g>
-  <g fill="none" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round">
+  <g fill="none" stroke="#2dd4bf" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round">
     <path d="M455 470h18l6-18 8 34 7-24 5 8h24"/>
     <path d="M52 300h14l5-12 7 24 5-14 4 4h16"/>
   </g>

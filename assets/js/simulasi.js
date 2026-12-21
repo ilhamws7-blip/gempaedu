@@ -23,6 +23,71 @@
   var characters = [];
   var els = {};
 
+  /* ---------- Suara narasi (Web Speech API / TTS) ---------- */
+  var VOICE_KEY = "gempa_voice_v1";
+  var voice = {
+    supported: typeof window.speechSynthesis !== "undefined" && typeof window.SpeechSynthesisUtterance !== "undefined",
+    enabled: false
+  };
+
+  function voicePref() {
+    try { return localStorage.getItem(VOICE_KEY) === "1"; } catch (err) { return false; }
+  }
+
+  function setVoicePref(on) {
+    try { localStorage.setItem(VOICE_KEY, on ? "1" : "0"); } catch (err) { /* noop */ }
+  }
+
+  function pickIndonesianVoice() {
+    if (!voice.supported) return null;
+    var voices = window.speechSynthesis.getVoices() || [];
+    for (var i = 0; i < voices.length; i++) {
+      if ((voices[i].lang || "").toLowerCase().indexOf("id") === 0) return voices[i];
+    }
+    return null;
+  }
+
+  function stopSpeaking() {
+    if (!voice.supported) return;
+    try { window.speechSynthesis.cancel(); } catch (err) { /* noop */ }
+  }
+
+  function speakStep(text) {
+    if (!voice.supported || !voice.enabled || !text) return;
+    stopSpeaking();
+    var utterance = new window.SpeechSynthesisUtterance(String(text));
+    utterance.lang = "id-ID";
+    utterance.rate = 1.02;
+    utterance.pitch = 1;
+    var picked = pickIndonesianVoice();
+    if (picked) utterance.voice = picked;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function updateVoiceButton() {
+    if (!els.voiceBtn) return;
+    els.voiceBtn.setAttribute("aria-pressed", voice.enabled ? "true" : "false");
+    els.voiceBtn.classList.toggle("border-emerald-400", voice.enabled);
+    els.voiceBtn.classList.toggle("bg-emerald-50", voice.enabled);
+    els.voiceBtn.classList.toggle("text-emerald-700", voice.enabled);
+    var icon = voice.enabled ? "volume-2" : "volume-x";
+    var label = voice.enabled ? "Suara aktif" : "Suara";
+    els.voiceBtn.innerHTML = '<i data-lucide="' + icon + '" class="h-3 w-3"></i>' + label;
+    setIcons();
+  }
+
+  function toggleVoice() {
+    if (!voice.supported) {
+      window.showToast("Browser ini tidak mendukung sintesis suara (Web Speech API).", "error");
+      return;
+    }
+    voice.enabled = !voice.enabled;
+    setVoicePref(voice.enabled);
+    if (!voice.enabled) stopSpeaking();
+    else speakStep(getStep() ? getStep().text : "");
+    updateVoiceButton();
+  }
+
   function setIcons() {
     if (window.lucide) window.lucide.createIcons();
   }
@@ -52,7 +117,7 @@
       var isTeacher = char.role === "GURU";
       return (
         '<div data-char="' + char.id + '" class="roster-item flex items-center gap-2.5 rounded-lg px-2 py-1.5 transition">' +
-          '<span class="flex h-7 w-7 flex-none items-center justify-center rounded-full text-[10px] font-extrabold text-white ring-2 ring-white" style="background:' + (char.color || "#1d63c9") + '">' + window.GempaUI.initials(char.name) + "</span>" +
+          '<span class="flex h-7 w-7 flex-none items-center justify-center rounded-full text-[10px] font-extrabold text-white ring-2 ring-white" style="background:' + (char.color || "#059669") + '">' + window.GempaUI.initials(char.name) + "</span>" +
           '<div class="min-w-0 flex-1">' +
             '<p class="truncate text-[11.5px] font-bold text-slate-700">' + char.name + "</p>" +
             '<p class="text-[9.5px] ' + (isTeacher ? "text-amber-600" : "text-slate-500") + '">' + (isTeacher ? "Guru" : "Siswa") + "</p>" +
@@ -162,7 +227,7 @@
     els.speakerRole.className = "rounded-full px-2 py-0.5 text-[9.5px] font-extrabold uppercase tracking-wider " +
       (isTeacher ? "bg-amber-50 text-amber-700" : "bg-sky-50 text-sky-700");
     els.speakerAvatar.textContent = window.GempaUI.initials(char.name);
-    els.speakerAvatar.style.background = "linear-gradient(135deg, " + (char.color || "#1d63c9") + ", #04122b)";
+    els.speakerAvatar.style.background = "linear-gradient(135deg, " + (char.color || "#059669") + ", #04122b)";
     els.speakerAvatar.style.color = "#ffffff";
 
     // text (replay fade)
@@ -170,6 +235,9 @@
     void els.dialogueText.offsetWidth;
     els.dialogueText.textContent = step.text;
     els.dialogueText.classList.add("dialogue-text");
+
+    // narasi suara mengikuti teks percakapan
+    speakStep(step.text);
 
     // header progress
     els.stepCounter.textContent = "Langkah " + (state.index + 1) + " / " + steps.length;
@@ -346,6 +414,7 @@
     updateAutoButton();
     dispatch("RESET", null);
     setShaking(false);
+    stopSpeaking();
     renderStep();
     window.showToast("Simulasi diulang dari awal.", "info");
   }
@@ -413,6 +482,7 @@
     els.nextBtn = document.getElementById("next-btn");
     els.autoBtn = document.getElementById("auto-btn");
     els.autoDot = document.getElementById("auto-dot");
+    els.voiceBtn = document.getElementById("voice-btn");
     els.roster = document.getElementById("roster");
     els.statusChip = document.getElementById("sim-status");
     els.statusLabel = document.getElementById("sim-status-label");
@@ -437,6 +507,21 @@
     els.nextBtn.addEventListener("click", nextStep);
     document.getElementById("restart-btn").addEventListener("click", restart);
     els.autoBtn.addEventListener("click", toggleAuto);
+
+    if (els.voiceBtn) {
+      els.voiceBtn.addEventListener("click", toggleVoice);
+      voice.enabled = voicePref();
+      if (voice.enabled) updateVoiceButton();
+      if (voice.supported) {
+        // daftar voice bisa datang belakangan di beberapa browser
+        window.speechSynthesis.onvoiceschanged = function () { /* noop */ };
+      }
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stopSpeaking();
+    });
+    window.addEventListener("beforeunload", stopSpeaking);
 
     var fullscreen = document.getElementById("fullscreen-btn");
     if (fullscreen) {

@@ -35,12 +35,12 @@
   function headerTemplate() {
     return (
       '<a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-blue-800">Lewati ke konten</a>' +
-      '<div class="bg-[#04122b] text-slate-300">' +
+      '<div class="border-b border-emerald-100 bg-emerald-50/80 text-emerald-900">' +
         '<div class="mx-auto flex h-9 max-w-7xl items-center justify-between px-4 text-[11px] sm:px-6 lg:px-8">' +
           '<p class="flex items-center gap-2"><span class="inline-block h-1.5 w-1.5 rounded-full bg-amber-400 blink-dot"></span>Media edukasi mitigasi gempa bumi · Fisika Kebencanaan</p>' +
           '<div class="hidden items-center gap-5 sm:flex">' +
-            '<a href="simulasi.html" class="flex items-center gap-1.5 hover:text-white transition"><i data-lucide="play-circle" class="h-3.5 w-3.5"></i>Kelas Virtual</a>' +
-            '<a href="login.html" class="flex items-center gap-1.5 hover:text-white transition"><i data-lucide="lock" class="h-3.5 w-3.5"></i>Admin</a>' +
+            '<a href="simulasi.html" class="flex items-center gap-1.5 hover:text-emerald-950 transition"><i data-lucide="play-circle" class="h-3.5 w-3.5"></i>Kelas Virtual</a>' +
+            '<a href="login.html" class="flex items-center gap-1.5 hover:text-emerald-950 transition"><i data-lucide="lock" class="h-3.5 w-3.5"></i>Admin</a>' +
           "</div>" +
         "</div>" +
       "</div>" +
@@ -49,13 +49,13 @@
           '<a href="index.html" class="group flex items-center gap-3">' +
             '<img src="assets/img/logo.svg" alt="Logo GempaEdu" class="h-10 w-10 rounded-xl shadow-lg shadow-blue-900/20 transition group-hover:scale-105" />' +
             '<span class="leading-tight">' +
-              '<span class="block font-display text-[15px] font-bold tracking-tight text-navy-900">Ilham Wijaya</span>' +
+              '<span class="block font-display text-[15px] font-bold tracking-tight text-navy-900">Ilham Wijaya S.</span>' +
               '<span class="block text-[10.5px] font-semibold uppercase tracking-[0.14em] text-blue-700">Fisika Kebencanaan</span>' +
             "</span>" +
           "</a>" +
           '<div class="hidden items-center gap-7 lg:flex">' + navItems() + "</div>" +
           '<div class="flex items-center gap-2">' +
-            '<a href="simulasi.html" class="hidden items-center gap-2 rounded-full bg-gradient-to-r from-[#0f3b7a] to-[#1d63c9] px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-blue-900/25 transition hover:-translate-y-0.5 hover:shadow-xl sm:inline-flex">' +
+            '<a href="simulasi.html" class="hidden items-center gap-2 rounded-full bg-gradient-to-r from-[#047857] to-[#059669] px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-blue-900/25 transition hover:-translate-y-0.5 hover:shadow-xl sm:inline-flex">' +
               '<i data-lucide="play" class="h-3.5 w-3.5 fill-current"></i>Mulai Simulasi' +
             "</a>" +
             '<button type="button" id="menu-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu" class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-700 transition hover:bg-slate-50 lg:hidden">' +
@@ -65,7 +65,7 @@
         "</div>" +
         '<div id="mobile-menu" class="hidden border-t border-slate-200/70 bg-white px-4 pb-5 pt-3 lg:hidden">' +
           '<div class="space-y-1">' + mobileItems() + "</div>" +
-          '<a href="simulasi.html" class="mt-4 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0f3b7a] to-[#1d63c9] px-4 py-3 text-sm font-bold text-white">' +
+          '<a href="simulasi.html" class="mt-4 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#047857] to-[#059669] px-4 py-3 text-sm font-bold text-white">' +
             '<i data-lucide="play" class="h-4 w-4 fill-current"></i>Mulai Simulasi 3D' +
           "</a>" +
         "</div>" +
@@ -76,58 +76,58 @@
   function footerTemplate() {
     var year = new Date().getFullYear();
     return (
-      '<footer class="relative overflow-hidden bg-[#04122b] text-slate-300">' +
-        '<div class="pointer-events-none absolute inset-0 hero-grid opacity-60"></div>' +
+      '<footer class="relative overflow-hidden border-t border-emerald-100 bg-gradient-to-b from-[#f3fcf7] to-white text-slate-600">' +
+        '<div class="pointer-events-none absolute inset-0 hero-grid opacity-40"></div>' +
         '<div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">' +
           '<div class="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">' +
             '<div>' +
               '<a href="index.html" class="flex items-center gap-3">' +
                 '<img src="assets/img/logo.svg" alt="Logo GempaEdu" class="h-11 w-11 rounded-xl" />' +
-                '<span class="leading-tight"><span class="block font-display text-base font-bold text-white">Ilham Wijaya</span><span class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-sky-300">Fisika Kebencanaan</span></span>' +
+                '<span class="leading-tight"><span class="block font-display text-base font-bold text-navy-900">Ilham Wijaya S.</span><span class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-teal-600">Fisika Kebencanaan</span></span>' +
               "</a>" +
-              '<p class="mt-5 max-w-sm text-sm leading-relaxed text-slate-500">Media edukasi interaktif tentang fisika gempa bumi dan mitigasi bencana untuk mahasiswa, sekolah, dan masyarakat umum.</p>' +
+              '<p class="mt-5 max-w-sm text-sm leading-relaxed text-slate-600">Media edukasi interaktif tentang fisika gempa bumi dan mitigasi bencana untuk mahasiswa, sekolah, dan masyarakat umum.</p>' +
               '<div class="mt-6 flex gap-2">' +
-                '<a href="#" aria-label="Google Scholar" class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-300 transition hover:border-amber-400/40 hover:text-amber-300"><i data-lucide="graduation-cap" class="h-4 w-4"></i></a>' +
-                '<a href="#" aria-label="ResearchGate" class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-300 transition hover:border-amber-400/40 hover:text-amber-300"><i data-lucide="flask-conical" class="h-4 w-4"></i></a>' +
-                '<a href="#" aria-label="LinkedIn" class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-300 transition hover:border-amber-400/40 hover:text-amber-300"><i data-lucide="linkedin" class="h-4 w-4"></i></a>' +
-                '<a href="#" aria-label="YouTube" class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-300 transition hover:border-amber-400/40 hover:text-amber-300"><i data-lucide="youtube" class="h-4 w-4"></i></a>' +
+                '<a href="#" aria-label="Google Scholar" class="flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-200 bg-white text-emerald-700 transition hover:border-amber-400/60 hover:text-amber-600"><i data-lucide="graduation-cap" class="h-4 w-4"></i></a>' +
+                '<a href="#" aria-label="ResearchGate" class="flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-200 bg-white text-emerald-700 transition hover:border-amber-400/60 hover:text-amber-600"><i data-lucide="flask-conical" class="h-4 w-4"></i></a>' +
+                '<a href="#" aria-label="LinkedIn" class="flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-200 bg-white text-emerald-700 transition hover:border-amber-400/60 hover:text-amber-600"><i data-lucide="linkedin" class="h-4 w-4"></i></a>' +
+                '<a href="#" aria-label="YouTube" class="flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-200 bg-white text-emerald-700 transition hover:border-amber-400/60 hover:text-amber-600"><i data-lucide="youtube" class="h-4 w-4"></i></a>' +
               "</div>" +
             "</div>" +
             '<div>' +
-              '<h3 class="font-display text-sm font-bold text-white">Navigasi</h3>' +
+              '<h3 class="font-display text-sm font-bold text-navy-900">Navigasi</h3>' +
               '<ul class="mt-4 space-y-2.5 text-sm">' +
-                '<li><a href="index.html" class="text-slate-500 transition hover:text-white">Beranda</a></li>' +
-                '<li><a href="index.html#tentang" class="text-slate-500 transition hover:text-white">Tentang</a></li>' +
-                '<li><a href="materi.html" class="text-slate-500 transition hover:text-white">Materi Edukasi</a></li>' +
-                '<li><a href="simulasi.html" class="text-slate-500 transition hover:text-white">Simulasi 3D</a></li>' +
-                '<li><a href="login.html" class="text-slate-500 transition hover:text-white">Admin CMS</a></li>' +
+                '<li><a href="index.html" class="text-slate-600 transition hover:text-emerald-700">Beranda</a></li>' +
+                '<li><a href="index.html#tentang" class="text-slate-600 transition hover:text-emerald-700">Tentang</a></li>' +
+                '<li><a href="materi.html" class="text-slate-600 transition hover:text-emerald-700">Materi Edukasi</a></li>' +
+                '<li><a href="simulasi.html" class="text-slate-600 transition hover:text-emerald-700">Simulasi 3D</a></li>' +
+                '<li><a href="login.html" class="text-slate-600 transition hover:text-emerald-700">Admin CMS</a></li>' +
               "</ul>" +
             "</div>" +
             '<div>' +
-              '<h3 class="font-display text-sm font-bold text-white">Materi</h3>' +
+              '<h3 class="font-display text-sm font-bold text-navy-900">Materi</h3>' +
               '<ul class="mt-4 space-y-2.5 text-sm">' +
-                '<li><a href="materi.html#mengenal-gempa-bumi" class="text-slate-500 transition hover:text-white">Dasar Gempa</a></li>' +
-                '<li><a href="materi.html#gelombang-seismik" class="text-slate-500 transition hover:text-white">Gelombang Seismik</a></li>' +
-                '<li><a href="materi.html#penyebab-gempa-bumi" class="text-slate-500 transition hover:text-white">Penyebab Gempa</a></li>' +
-                '<li><a href="materi.html#drop-cover-hold-on" class="text-slate-500 transition hover:text-white">Drop, Cover, Hold On</a></li>' +
-                '<li><a href="materi.html#mitigasi-pra-bencana" class="text-slate-500 transition hover:text-white">Pra-Bencana</a></li>' +
+                '<li><a href="materi.html#mengenal-gempa-bumi" class="text-slate-600 transition hover:text-emerald-700">Dasar Gempa</a></li>' +
+                '<li><a href="materi.html#gelombang-seismik" class="text-slate-600 transition hover:text-emerald-700">Gelombang Seismik</a></li>' +
+                '<li><a href="materi.html#penyebab-gempa-bumi" class="text-slate-600 transition hover:text-emerald-700">Penyebab Gempa</a></li>' +
+                '<li><a href="materi.html#drop-cover-hold-on" class="text-slate-600 transition hover:text-emerald-700">Drop, Cover, Hold On</a></li>' +
+                '<li><a href="materi.html#mitigasi-pra-bencana" class="text-slate-600 transition hover:text-emerald-700">Pra-Bencana</a></li>' +
               "</ul>" +
             "</div>" +
             '<div>' +
-              '<h3 class="font-display text-sm font-bold text-white">Kontak</h3>' +
-              '<ul class="mt-4 space-y-3 text-sm text-slate-500">' +
-                '<li class="flex gap-2.5"><i data-lucide="mail" class="mt-0.5 h-4 w-4 flex-none text-sky-400"></i><a href="mailto:ilhmwjy13@gmail.com" class="hover:text-white">ilhmwjy13@gmail.com</a></li>' +
-                '<li class="flex gap-2.5"><i data-lucide="map-pin" class="mt-0.5 h-4 w-4 flex-none text-sky-400"></i><span>Universitas Nurul Huda<br>OKU Timur, Sumatra Selatan, Indonesia</span></li>' +
-                '<li class="flex gap-2.5"><i data-lucide="clock" class="mt-0.5 h-4 w-4 flex-none text-sky-400"></i><span>NIM 2484203003 · Pendidikan Fisika</span></li>' +
+              '<h3 class="font-display text-sm font-bold text-navy-900">Kontak</h3>' +
+              '<ul class="mt-4 space-y-3 text-sm text-slate-600">' +
+                '<li class="flex gap-2.5"><i data-lucide="mail" class="mt-0.5 h-4 w-4 flex-none text-teal-600"></i><a href="mailto:ilhmwjy13@gmail.com" class="hover:text-emerald-700">ilhmwjy13@gmail.com</a></li>' +
+                '<li class="flex gap-2.5"><i data-lucide="map-pin" class="mt-0.5 h-4 w-4 flex-none text-teal-600"></i><span>Universitas Nurul Huda<br>OKU Timur, Sumatra Selatan, Indonesia</span></li>' +
+                '<li class="flex gap-2.5"><i data-lucide="clock" class="mt-0.5 h-4 w-4 flex-none text-teal-600"></i><span>NIM 2484203003 · Pendidikan Fisika</span></li>' +
               "</ul>" +
-              '<div class="mt-5 rounded-xl border border-amber-400/20 bg-amber-400/10 p-3 text-[11px] leading-relaxed text-amber-200/90">' +
-                '<strong class="font-bold text-amber-300">Darurat gempa?</strong> Ikuti prosedur resmi setempat dan hubungi 112. Situs ini adalah media edukasi.' +
+              '<div class="mt-5 rounded-xl border border-amber-300/60 bg-amber-100/70 p-3 text-[11px] leading-relaxed text-amber-800">' +
+                '<strong class="font-bold text-amber-700">Darurat gempa?</strong> Ikuti prosedur resmi setempat dan hubungi 112. Situs ini adalah media edukasi.' +
               "</div>" +
             "</div>" +
           "</div>" +
-          '<div class="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-[11.5px] text-slate-500 sm:flex-row sm:items-center sm:justify-between">' +
-            '<p>© ' + year + ' Ilham Wijaya · GempaEdu. Dibuat untuk edukasi mitigasi gempa bumi.</p>' +
-            '<p class="flex items-center gap-2"><span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400"></span>Prototipe frontend — data demo tersimpan di perangkat Anda</p>' +
+          '<div class="mt-14 flex flex-col gap-3 border-t border-emerald-100 pt-6 text-[11.5px] text-slate-600 sm:flex-row sm:items-center sm:justify-between">' +
+            '<p>© ' + year + ' Ilham Wijaya Sugiono · GempaEdu. Dibuat untuk edukasi mitigasi gempa bumi.</p>' +
+            '<p class="flex items-center gap-2"><span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Prototipe frontend — data demo tersimpan di perangkat Anda</p>' +
           "</div>" +
         "</div>" +
       "</footer>"

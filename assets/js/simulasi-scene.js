@@ -63,10 +63,10 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
     ctx.fillStyle = "rgba(4, 18, 43, 0.88)";
     roundedRect(ctx, 8, 8, 304, 68, 22);
     ctx.fill();
-    ctx.strokeStyle = accent || "#38bdf8";
+    ctx.strokeStyle = accent || "#2dd4bf";
     ctx.lineWidth = 2;
     ctx.stroke();
-    ctx.fillStyle = accent || "#38bdf8";
+    ctx.fillStyle = accent || "#2dd4bf";
     ctx.beginPath();
     ctx.arc(34, 42, 6, 0, Math.PI * 2);
     ctx.fill();
@@ -119,7 +119,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
     ctx.lineWidth = 10;
     ctx.strokeRect(18, 18, c.width - 36, c.height - 36);
 
-    ctx.fillStyle = "#0f3b7a";
+    ctx.fillStyle = "#047857";
     ctx.font = "bold 74px 'Plus Jakarta Sans', Arial, sans-serif";
     ctx.fillText("FISIKA GEMPA", 62, 116);
 
@@ -130,11 +130,11 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
     ctx.font = "500 38px 'Plus Jakarta Sans', Arial, sans-serif";
     ctx.fillText("Gelombang P  →  Gelombang S  →  Permukaan", 62, 218);
 
-    ctx.fillStyle = "#0f3b7a";
+    ctx.fillStyle = "#047857";
     ctx.font = "bold 44px 'Plus Jakarta Sans', Arial, sans-serif";
     ctx.fillText("Drop  ·  Cover  ·  Hold On", 62, 306);
 
-    ctx.strokeStyle = "#1d63c9";
+    ctx.strokeStyle = "#059669";
     ctx.lineWidth = 5;
     ctx.lineCap = "round";
     ctx.beginPath();
@@ -168,12 +168,12 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
     // room floor
     const floor = new THREE.Mesh(
       new THREE.BoxGeometry(16, 0.24, 12),
-      mat(0x1b3a66, { roughness: 0.9 })
+      mat(0xf0faef, { roughness: 0.9 })
     );
     floor.position.set(0, -0.12, 0);
     roomGroup.add(floor);
 
-    const grid = new THREE.GridHelper(16, 16, 0x2f629f, 0x244b7c);
+    const grid = new THREE.GridHelper(16, 16, 0x5cb88a, 0x7fcba4);
     grid.position.y = 0.012;
     grid.material.transparent = true;
     grid.material.opacity = 0.32;
@@ -182,7 +182,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
     // back wall
     const backWall = new THREE.Mesh(
       new THREE.BoxGeometry(16, 5, 0.24),
-      mat(0x143764, { roughness: 0.85 })
+      mat(0xc7ead6, { roughness: 0.85 })
     );
     backWall.position.set(0, 2.5, -6);
     roomGroup.add(backWall);
@@ -190,22 +190,22 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
     // left wall
     const leftWall = new THREE.Mesh(
       new THREE.BoxGeometry(0.24, 5, 12),
-      mat(0x12315c, { roughness: 0.85 })
+      mat(0xbfe4cd, { roughness: 0.85 })
     );
     leftWall.position.set(-8, 2.5, 0);
     roomGroup.add(leftWall);
 
     // right wall with doorway (gap z 0.3 .. 2.9)
-    const rightA = new THREE.Mesh(new THREE.BoxGeometry(0.24, 5, 6.3), mat(0x12315c));
+    const rightA = new THREE.Mesh(new THREE.BoxGeometry(0.24, 5, 6.3), mat(0xbfe4cd));
     rightA.position.set(8, 2.5, -2.85);
     roomGroup.add(rightA);
 
-    const rightB = new THREE.Mesh(new THREE.BoxGeometry(0.24, 5, 3.1), mat(0x12315c));
+    const rightB = new THREE.Mesh(new THREE.BoxGeometry(0.24, 5, 3.1), mat(0xbfe4cd));
     rightB.position.set(8, 2.5, 4.45);
     roomGroup.add(rightB);
 
     // doorway frame
-    const frameMat = mat(0x2b5f9e, { roughness: 0.6 });
+    const frameMat = mat(0x74b895, { roughness: 0.6 });
     [-0.05, 3.05].forEach(function (z) {
       const post = new THREE.Mesh(new THREE.BoxGeometry(0.32, 3.1, 0.16), frameMat);
       post.position.set(8, 1.55, z);
@@ -231,7 +231,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
     const path = new THREE.Mesh(
       new THREE.BoxGeometry(7, 0.02, 2.4),
-      mat(0x24445f, { roughness: 0.95 })
+      mat(0x93d1b0, { roughness: 0.95 })
     );
     path.position.set(11.5, 0.01, 1.6);
     roomGroup.add(path);
@@ -260,7 +260,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
     // whiteboard
     const frame = new THREE.Mesh(
       new THREE.BoxGeometry(6.95, 3.2, 0.1),
-      mat(0x0b274d, { roughness: 0.6 })
+      mat(0x27674a, { roughness: 0.6 })
     );
     frame.position.set(0, 2.95, -5.84);
     roomGroup.add(frame);
@@ -290,14 +290,14 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
       win.position.set(x, 3.3, -5.86);
       roomGroup.add(win);
 
-      const winFrame = new THREE.Mesh(new THREE.BoxGeometry(2.3, 1.7, 0.08), mat(0xdbeafe, { roughness: 0.5 }));
+      const winFrame = new THREE.Mesh(new THREE.BoxGeometry(2.3, 1.7, 0.08), mat(0xd9f7e6, { roughness: 0.5 }));
       winFrame.position.set(x, 3.3, -5.9);
       roomGroup.add(winFrame);
 
-      const barV = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.55, 0.1), mat(0x93b6dd));
+      const barV = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.55, 0.1), mat(0x9fd9bb));
       barV.position.set(x, 3.3, -5.8);
       roomGroup.add(barV);
-      const barH = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.06, 0.1), mat(0x93b6dd));
+      const barH = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.06, 0.1), mat(0x9fd9bb));
       barH.position.set(x, 3.3, -5.8);
       roomGroup.add(barH);
     });
@@ -309,7 +309,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
     );
     clockFace.position.set(6.6, 4.2, -5.86);
     roomGroup.add(clockFace);
-    const clockRim = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.03, 8, 32), mat(0x1e3a5f));
+    const clockRim = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.03, 8, 32), mat(0x2f6b4f));
     clockRim.position.set(6.6, 4.2, -5.84);
     roomGroup.add(clockRim);
     const hand1 = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.22, 0.02), mat(0x0f172a));
@@ -325,7 +325,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
     posterA.rotation.y = Math.PI / 2;
     roomGroup.add(posterA);
 
-    const posterB = posterPlane("DROP · COVER · HOLD ON", "#0f3b7a", "#bae6fd");
+    const posterB = posterPlane("DROP · COVER · HOLD ON", "#047857", "#d1fae5");
     posterB.position.set(-7.86, 3.0, 2.3);
     posterB.rotation.y = Math.PI / 2;
     roomGroup.add(posterB);
@@ -397,7 +397,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
     top.position.y = 0.78;
     desk.add(top);
 
-    const legMat = mat(0x34506e, { roughness: 0.4, metalness: 0.35 });
+    const legMat = mat(0x4f7c63, { roughness: 0.4, metalness: 0.35 });
     const w = teacher ? 1.79 : 1.39;
     const d = teacher ? 0.79 : 0.67;
     [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (pair) {
@@ -563,7 +563,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
     }
 
     // name label
-    const label = labelSprite(def.name, def.color || "#38bdf8");
+    const label = labelSprite(def.name, def.color || "#2dd4bf");
     label.position.y = 2.42;
     group.add(label);
     group.userData.label = label;
@@ -891,8 +891,8 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
   function init() {
     clock = new THREE.Clock();
     scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x04122b);
-    scene.fog = new THREE.Fog(0x04122b, 28, 52);
+    scene.background = new THREE.Color(0x9adfbe);
+    scene.fog = new THREE.Fog(0x9adfbe, 28, 52);
 
     camera = new THREE.PerspectiveCamera(43, 1, 0.1, 120);
     camera.position.set(10.6, 8.4, 16.2);
@@ -916,7 +916,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
     controls.zoomSpeed = 0.8;
     controls.update();
 
-    const hemi = new THREE.HemisphereLight(0xa9d3ff, 0x0a1a33, 1.15);
+    const hemi = new THREE.HemisphereLight(0xd8f3e3, 0x6fae8b, 1.15);
     scene.add(hemi);
 
     const key = new THREE.DirectionalLight(0xffecd2, 2.4);

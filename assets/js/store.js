@@ -10,8 +10,8 @@
   "use strict";
 
   var KEYS = {
-    materials: "gempa_materials_v1",
-    dialogues: "gempa_dialogues_v1",
+    materials: "gempa_materials_v2",
+    dialogues: "gempa_dialogues_v2",
     progress: "gempa_progress_v1",
     auth: "gempa_auth_v1"
   };

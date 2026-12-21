@@ -84,6 +84,11 @@ window.GEMPA_DATA = {
       content: `
         <p>Setiap tahun, bumi kita bergetar jutaan kali. Sebagian besar getaran itu terlalu kecil untuk dirasakan, tetapi sebagian lain mampu merobohkan bangunan dan mengubah lanskap. Dalam fisika, gempa bumi dipahami sebagai peristiwa pelepasan energi yang tersimpan di dalam batuan.</p>
 
+        <figure class="materi-photo">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cianjur%20earthquake%20damage%201.jpg?width=1200" alt="Kerusakan bangunan akibat gempa Cianjur 2022" loading="lazy" />
+          <figcaption>Dampak nyata gempa Cianjur 2022 — kerusakan dinding dan struktur bangunan · Foto: Wikimedia Commons</figcaption>
+        </figure>
+
         <h2 id="definisi">Apa itu gempa bumi?</h2>
         <p><strong>Gempa bumi</strong> adalah getaran atau guncangan yang terjadi pada permukaan bumi akibat pelepasan energi dari dalam secara tiba-tiba. Energi tersebut merambat ke segala arah dalam bentuk <strong>gelombang seismik</strong>.</p>
 
@@ -100,6 +105,14 @@ window.GEMPA_DATA = {
           <li>energi untuk memecah batuan (rekahan baru),</li>
           <li>panas akibat gesekan pada bidang patahan.</li>
         </ul>
+
+        <div class="phet-embed">
+          <p class="phet-title"><span class="phet-badge">PhET</span>Simulasi — Massa &amp; Pegas (analogi energi elastis)</p>
+          <div class="phet-frame">
+            <iframe src="https://phet.colorado.edu/sims/html/masses-and-springs-basics/latest/masses-and-springs-basics_en.html" allowfullscreen title="Simulasi PhET Massa dan Pegas"></iframe>
+          </div>
+          <p class="phet-note">Coba gantung massa pada pegas: batuan yang menahan tegangan berperilaku seperti pegas — semakin besar deformasi, semakin besar energi elastis yang tersimpan. Simulasi tidak tampil? <a href="https://phet.colorado.edu/sims/html/masses-and-springs-basics/latest/masses-and-springs-basics_en.html" target="_blank" rel="noopener">Buka di tab baru ↗</a></p>
+        </div>
         <p>Besarnya energi yang dilepaskan berhubungan dengan magnitudo gempa melalui hubungan empiris Gutenberg–Richter:</p>
         <div class="callout callout-tip">
           <div class="callout-icon">ƒ</div>
@@ -116,6 +129,11 @@ window.GEMPA_DATA = {
         <h2 id="indonesia">Mengapa Indonesia sering gempa?</h2>
         <p>Indonesia terletak di pertemuan beberapa lempeng tektonik besar: Indo-Australia, Eurasia, dan Pasifik, ditambah lempeng mikro seperti Filipina dan Laut Banda. Zona pertemuan ini membentuk jalur gempa dan gunung api yang dikenal sebagai <strong>Cincin Api Pasifik</strong>.</p>
         <p>Karena itu, literasi gempa bukan sekadar pengetahuan, melainkan kebutuhan hidup. Memahami fisika gempa membantu kita menavigasi informasi, membangun bangunan yang lebih aman, dan merespons guncangan dengan tepat.</p>
+
+        <div class="callout callout-info">
+          <div class="callout-icon">★</div>
+          <div><strong>Studi kasus — Gempa Cianjur 2022 (M 5,6):</strong> magnitudo moderat, tetapi dampaknya besar karena kedalaman hiposenter dangkal (±10 km) dan banyak bangunan belum memenuhi standar tahan gempa. Kedalaman sumber dan kualitas bangunan sama pentingnya dengan besarnya gempa.</div>
+        </div>
 
         <h2 id="poin">Poin kunci</h2>
         <ul>
@@ -145,6 +163,11 @@ window.GEMPA_DATA = {
         <h3>Gelombang S (sekunder)</h3>
         <p>Gelombang S adalah gelombang transversal: arah getar partikel tegak lurus arah rambat. Gelombang S hanya merambat melalui medium padat dan bergerak sekitar 1,7 kali lebih lambat daripada gelombang P. Karena amplitudonya lebih besar, gelombang S sering menjadi penyebab utama kerusakan bangunan.</p>
 
+        <figure class="materi-photo">
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Earthquake_wave_paths_he.jpg/1280px-Earthquake_wave_paths_he.jpg" alt="Ilustrasi lintasan perambatan gelombang seismik dari hiposenter ke stasiun" loading="lazy" />
+          <figcaption>Lintasan gelombang seismik dari sumber ke stasiun pengamatan · Foto: Wikimedia Commons</figcaption>
+        </figure>
+
         <table>
           <thead><tr><th>Aspek</th><th>Gelombang P</th><th>Gelombang S</th></tr></thead>
           <tbody>
@@ -160,6 +183,14 @@ window.GEMPA_DATA = {
           <div>Kecepatan gelombang P dan S dirumuskan dari modulus medium:<br>
           <strong>v<sub>P</sub> = √((K + 4μ/3) / ρ)</strong> &nbsp;dan&nbsp; <strong>v<sub>S</sub> = √(μ / ρ)</strong><br>
           dengan <code>K</code> modulus bulk, <code>μ</code> modulus geser, dan <code>ρ</code> massa jenis batuan.</div>
+        </div>
+
+        <div class="phet-embed">
+          <p class="phet-title"><span class="phet-badge">PhET</span>Simulasi — Gelombang pada Tali</p>
+          <div class="phet-frame">
+            <iframe src="https://phet.colorado.edu/sims/html/wave-on-a-string/latest/wave-on-a-string_en.html" allowfullscreen title="Simulasi PhET Gelombang pada Tali"></iframe>
+          </div>
+          <p class="phet-note">Goyangkan ujung tali untuk melihat gelombang transversal (analogi gelombang S) dan atur mode "Driving" untuk gelombang kompresi (analogi gelombang P). Amplitudo dan frekuensi bisa Anda ubah sendiri. Simulasi tidak tampil? <a href="https://phet.colorado.edu/sims/html/wave-on-a-string/latest/wave-on-a-string_en.html" target="_blank" rel="noopener">Buka di tab baru ↗</a></p>
         </div>
 
         <h2 id="surface-wave">2. Surface wave: gelombang permukaan</h2>
@@ -203,6 +234,11 @@ window.GEMPA_DATA = {
 
         <h2 id="tektonik">1. Gempa tektonik</h2>
         <p>Gempa tektonik terjadi akibat pergerakan lempeng bumi. Sekitar 90% gempa besar di dunia termasuk kategori ini. Ada tiga jenis batas lempeng:</p>
+
+        <figure class="materi-photo">
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Tectonic_plates.png/1280px-Tectonic_plates.png" alt="Peta lempeng tektonik dunia" loading="lazy" />
+          <figcaption>Peta lempeng tektonik dunia — Indonesia berada di pertemuan lempeng Indo-Australia, Eurasia, dan Pasifik · Foto: Wikimedia Commons</figcaption>
+        </figure>
         <ul>
           <li><strong>Divergen:</strong> lempeng saling menjauh, magma naik membentuk kerak baru (contoh: Mid-Atlantic Ridge).</li>
           <li><strong>Konvergen:</strong> satu lempeng menunjam ke bawah lempeng lain (subduksi), menghasilkan gempa megathrust dan tsunami.</li>
@@ -264,6 +300,11 @@ window.GEMPA_DATA = {
         <p>Seismograf modern terdiri dari sensor gerak (seismometer), penguat sinyal, dan perekam digital. Ketika tanah bergetar, massa yang digantung dengan pegas cenderung diam karena inersia, sementara kerangka alat bergerak. Perbedaan gerak ini diubah menjadi sinyal listrik yang direkam sebagai <strong>seismogram</strong>.</p>
         <p>Dari seismogram, ahli dapat membaca waktu tiba gelombang P dan S, amplitudo, serta durasi guncangan. Data dari minimal tiga stasiun digunakan untuk menentukan lokasi episenter melalui <em>triangulasi</em>.</p>
 
+        <figure class="materi-photo">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kinemetrics%20seismograph.jpg?width=1200" alt="Alat seismograf modern dengan perekam" loading="lazy" />
+          <figcaption>Seismograf modern di stasiun pengamatan · Foto: Wikimedia Commons</figcaption>
+        </figure>
+
         <h2 id="magnitudo">Magnitudo: ukuran energi</h2>
         <p>Magnitudo adalah ukuran objektif energi yang dilepaskan di sumber gempa. Skala ini tidak bergantung pada lokasi pengamat.</p>
         <table>
@@ -278,6 +319,19 @@ window.GEMPA_DATA = {
         <div class="callout callout-info">
           <div class="callout-icon">M</div>
           <div><strong>M<sub>w</sub> = (2/3) log₁₀ M₀ − 6,07</strong><br>dengan <code>M₀ = μ · A · D</code> (momen seismik). Setiap kenaikan 1 magnitudo ≈ 31,6 kali energi.</div>
+        </div>
+
+        <figure class="materi-photo">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/A%20seismogram%20of%202011%20T%C5%8Dhoku%20earthquake%20and%20tsunami.jpg?width=1200" alt="Rekaman seismogram gempa Tohoku 2011" loading="lazy" />
+          <figcaption>Seismogram gempa Tōhoku 2011 — perhatikan tiba gelombang P lebih dulu, disusul S dengan amplitudo besar · Foto: Wikimedia Commons</figcaption>
+        </figure>
+
+        <div class="phet-embed">
+          <p class="phet-title"><span class="phet-badge">PhET</span>Simulasi — Intro Gelombang (amplitudo &amp; frekuensi)</p>
+          <div class="phet-frame">
+            <iframe src="https://phet.colorado.edu/sims/html/waves-intro/latest/waves-intro_en.html" allowfullscreen title="Simulasi PhET Intro Gelombang"></iframe>
+          </div>
+          <p class="phet-note">Ubah amplitudo dan frekuensi lalu amati: amplitudo besar berarti energi besar — inilah dasar perbedaan magnitudo dan intensitas yang kita pelajari. Simulasi tidak tampil? <a href="https://phet.colorado.edu/sims/html/waves-intro/latest/waves-intro_en.html" target="_blank" rel="noopener">Buka di tab baru ↗</a></p>
         </div>
 
         <h2 id="intensitas">Intensitas: ukuran dampak</h2>
@@ -345,12 +399,25 @@ window.GEMPA_DATA = {
 
         <h2 id="struktur">3. Penguatan struktur bangunan</h2>
         <p>Bangunan yang aman adalah pertahanan utama. Beberapa langkah yang dapat dilakukan:</p>
+
+        <figure class="materi-photo">
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2009_earthquake_damage_in_Padang_%289%29.JPG/1280px-2009_earthquake_damage_in_Padang_%289%29.JPG" alt="Kerusakan bangunan akibat gempa Padang 2009" loading="lazy" />
+          <figcaption>Kerusakan bangunan akibat gempa Padang 2009 — alasan mengapa standar &amp; retrofit penting · Foto: Wikimedia Commons (AusAID)</figcaption>
+        </figure>
         <ul>
           <li>Gunakan material dan sambungan struktural sesuai standar bangunan tahan gempa.</li>
           <li>Lakukan <em>retrofit</em> pada bangunan lama: pengikat dinding, penguat kolom, dan bracing.</li>
           <li>Kunci lemari tinggi ke dinding dan tempatkan barang berat di rak bawah.</li>
           <li>Hindari menggantung benda berat di atas tempat tidur atau meja belajar.</li>
         </ul>
+
+        <div class="phet-embed">
+          <p class="phet-title"><span class="phet-badge">PhET</span>Simulasi — Hukum Hooke (kekakuan struktur)</p>
+          <div class="phet-frame">
+            <iframe src="https://phet.colorado.edu/sims/html/hookes-law/latest/hookes-law_en.html" allowfullscreen title="Simulasi PhET Hukum Hooke"></iframe>
+          </div>
+          <p class="phet-note">Bangunan tahan gempa bekerja seperti pegas: <strong>F = k·Δx</strong>. Semakin kaku struktur (nilai k besar), semakin kecil deformasinya saat gempa. Coba ubah konstanta pegas di simulasi. Simulasi tidak tampil? <a href="https://phet.colorado.edu/sims/html/hookes-law/latest/hookes-law_en.html" target="_blank" rel="noopener">Buka di tab baru ↗</a></p>
+        </div>
 
         <h2 id="simulasi">4. Simulasi dan kesepakatan keluarga</h2>
         <p>Latihan rutin membuat respons menjadi otomatis. Sepakati:</p>
@@ -393,6 +460,11 @@ window.GEMPA_DATA = {
           <li><strong>Cover</strong> — berlindung di bawah meja kokoh, lindungi kepala dan leher dengan tangan.</li>
           <li><strong>Hold On</strong> — berpegangan pada kaki meja atau struktur kokoh sampai guncangan berhenti.</li>
         </ol>
+
+        <figure class="materi-photo">
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/The_drill_begins_%2848914614438%29.jpg/1280px-The_drill_begins_%2848914614438%29.jpg" alt="Latihan evakuasi gempa (drill)" loading="lazy" />
+          <figcaption>Latihan (drill) gempa — gerakan Drop, Cover, Hold On dilatih hingga menjadi refleks · Foto: Wikimedia Commons</figcaption>
+        </figure>
 
         <div class="callout callout-danger">
           <div class="callout-icon">!</div>
@@ -450,6 +522,11 @@ window.GEMPA_DATA = {
       summary: "Setelah guncangan mereda, risiko belum berakhir. Pelajari evakuasi, pemeriksaan utilitas, dukungan psikologis, dan cara menghindari hoaks.",
       content: `
         <p>Guncangan berhenti bukan berarti bahaya selesai. Gempa susulan, kebocoran gas, instalasi listrik rusak, dan bangunan tidak stabil masih mengancam. Fase pasca-bencana harus dijalankan dengan tenang dan terkoordinasi.</p>
+
+        <figure class="materi-photo">
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Street_in_downtown_Banda_Aceh_after_2004_tsunami_DD-SD-06-07372.JPEG/1280px-Street_in_downtown_Banda_Aceh_after_2004_tsunami_DD-SD-06-07372.JPEG" alt="Kondisi kota Banda Aceh pasca tsunami 2004" loading="lazy" />
+          <figcaption>Banda Aceh pasca gempa &amp; tsunami 2004 — pemulihan membutuhkan koordinasi panjang · Foto: Wikimedia Commons (US DoD)</figcaption>
+        </figure>
 
         <h2 id="evakuasi">1. Evakuasi dan titik kumpul</h2>
         <ul>
@@ -524,6 +601,11 @@ window.GEMPA_DATA = {
         <h2 id="mitos-4">Mitos 4: Gempa besar selalu disusul tsunami</h2>
         <p><strong>Fakta:</strong> tsunami terjadi bila gempa besar berpusat di bawah laut, dangkal, dan menyebabkan deformasi vertikal dasar laut. Tidak semua gempa laut menghasilkan tsunami.</p>
 
+        <figure class="materi-photo">
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/2004-tsunami.jpg/1280px-2004-tsunami.jpg" alt="Gelombang tsunami 2004 menghantam pesisir" loading="lazy" />
+          <figcaption>Tsunami Samudra Hindia 2004 — hanya gempa laut dangkal dengan deformasi vertikal yang memicunya · Foto: Wikimedia Commons</figcaption>
+        </figure>
+
         <h2 id="mitos-5">Mitos 5: Semakin besar magnitudo, semakin besar kerusakan di semua tempat</h2>
         <p><strong>Fakta:</strong> kerusakan bergantung pada kedalaman, jarak, kondisi tanah, amplifikasi, kualitas bangunan, dan durasi guncangan. Gempa dengan magnitudo lebih kecil tetapi sangat dangkal dapat lebih merusak secara lokal.</p>
 
@@ -547,8 +629,8 @@ window.GEMPA_DATA = {
   ],
 
   characters: [
-    { id: "guru", name: "Pak Ilham", role: "GURU", color: "#f59e0b", shirt: "#0f3b7a", skin: "#e6ab80", position: [-0.2, 0, -3.7], facing: 0 },
-    { id: "budi", name: "Budi", role: "SISWA", color: "#38bdf8", shirt: "#1d63c9", skin: "#e8b58c", position: [-2.5, 0, 0.2], facing: 0 },
+    { id: "guru", name: "Pak Ilham", role: "GURU", color: "#f59e0b", shirt: "#047857", skin: "#e6ab80", position: [-0.2, 0, -3.7], facing: 0 },
+    { id: "budi", name: "Budi", role: "SISWA", color: "#2dd4bf", shirt: "#059669", skin: "#e8b58c", position: [-2.5, 0, 0.2], facing: 0 },
     { id: "siti", name: "Siti", role: "SISWA", color: "#f472b6", shirt: "#be185d", skin: "#f0c19c", position: [2.5, 0, 0.2], facing: 0 },
     { id: "rian", name: "Rian", role: "SISWA", color: "#34d399", shirt: "#047857", skin: "#d9a276", position: [-2.5, 0, 3.1], facing: 0 },
     { id: "maya", name: "Maya", role: "SISWA", color: "#a78bfa", shirt: "#6d28d9", skin: "#f3c9a8", position: [2.5, 0, 3.1], facing: 0 },

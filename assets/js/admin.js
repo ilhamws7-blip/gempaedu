@@ -357,7 +357,7 @@
         "</div>" +
         '<div class="flex items-center justify-between gap-3 border-t border-slate-100 bg-slate-50/70 p-5">' +
           '<span class="flex items-center gap-1.5 text-[9.5px] text-slate-500"><i data-lucide="hard-drive" class="h-3 w-3"></i>Data demo lokal</span>' +
-          '<div class="flex gap-2"><button type="button" data-modal-close class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-[11.5px] font-bold text-slate-600 hover:bg-slate-50">Batal</button><button type="submit" class="rounded-xl bg-gradient-to-r from-[#0f3b7a] to-[#1d63c9] px-4 py-2.5 text-[11.5px] font-bold text-white shadow-lg shadow-blue-900/20">' + (isEdit ? "Simpan perubahan" : "Tambah materi") + "</button></div>" +
+          '<div class="flex gap-2"><button type="button" data-modal-close class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-[11.5px] font-bold text-slate-600 hover:bg-slate-50">Batal</button><button type="submit" class="rounded-xl bg-gradient-to-r from-[#047857] to-[#059669] px-4 py-2.5 text-[11.5px] font-bold text-white shadow-lg shadow-blue-900/20">' + (isEdit ? "Simpan perubahan" : "Tambah materi") + "</button></div>" +
         "</div>" +
       "</form>",
       { wide: true }
@@ -470,7 +470,7 @@
         "</div>" +
         '<div class="flex items-center justify-between gap-3 border-t border-slate-100 bg-slate-50/70 p-5">' +
           '<span class="flex items-center gap-1.5 text-[9.5px] text-slate-500"><i data-lucide="list-ordered" class="h-3 w-3"></i>Urutan otomatis</span>' +
-          '<div class="flex gap-2"><button type="button" data-modal-close class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-[11.5px] font-bold text-slate-600 hover:bg-slate-50">Batal</button><button type="submit" class="rounded-xl bg-gradient-to-r from-[#0f3b7a] to-[#1d63c9] px-4 py-2.5 text-[11.5px] font-bold text-white shadow-lg shadow-blue-900/20">' + (isEdit ? "Simpan perubahan" : "Tambah langkah") + "</button></div>" +
+          '<div class="flex gap-2"><button type="button" data-modal-close class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-[11.5px] font-bold text-slate-600 hover:bg-slate-50">Batal</button><button type="submit" class="rounded-xl bg-gradient-to-r from-[#047857] to-[#059669] px-4 py-2.5 text-[11.5px] font-bold text-white shadow-lg shadow-blue-900/20">' + (isEdit ? "Simpan perubahan" : "Tambah langkah") + "</button></div>" +
         "</div>" +
       "</form>"
     );
