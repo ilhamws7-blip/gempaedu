@@ -566,7 +566,8 @@ body {
 /* ---------- Batik Sumatera Selatan — pita berjalan (marquee) ---------- */
 .batik-marquee {
   overflow: hidden;
-  max-width: 34rem;
+  /* Cegah track selebar max-content mendorong lebar kolom hero (grid blowout). */
+  contain: inline-size;
   -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
   mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
 }
@@ -575,13 +576,14 @@ body {
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: batik-marquee 26s linear infinite;
+  animation: batik-marquee 30s linear infinite;
 }
 
 .batik-tile {
-  width: 72px;
-  height: 72px;
+  width: 235px;
+  height: 130px;
   flex: none;
+  object-fit: cover;
 }
 
 .batik-marquee:hover .batik-track {
