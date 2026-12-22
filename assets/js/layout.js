@@ -62,7 +62,7 @@
           '<img src="assets/img/batik-sumsel.jpg" class="batik-tile" alt="" />' +
         "</div>" +
       "</div>" +
-      '<nav class="site-nav border-b border-slate-200/70 bg-white/85 backdrop-blur-xl">' +
+      '<nav class="site-nav border-b border-slate-200/70 bg-white/70 backdrop-blur-2xl saturate-150">' +
         '<div class="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">' +
           '<a href="index.html" class="group flex items-center gap-3">' +
             '<img src="assets/img/logo.svg" alt="Logo GempaEdu" class="h-10 w-10 rounded-xl shadow-lg shadow-blue-900/20 transition group-hover:scale-105" />' +
@@ -333,6 +333,78 @@
     initReveal();
     initContactForm();
     initAnchors();
+    initPremium();
+
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  /* ---- Interaksi premium: back-to-top, spotlight, tilt, magnetic ---- */
+  function initPremium() {
+    // Tombol melayang kembali ke atas (semua halaman)
+    var topBtn = document.createElement("button");
+    topBtn.type = "button";
+    topBtn.className = "back-to-top";
+    topBtn.setAttribute("aria-label", "Kembali ke atas");
+    topBtn.innerHTML = '<i data-lucide="arrow-up" class="h-4 w-4"></i>';
+    document.body.appendChild(topBtn);
+
+    function onTopScroll() {
+      if (window.scrollY > 600) topBtn.classList.add("is-shown");
+      else topBtn.classList.remove("is-shown");
+    }
+    onTopScroll();
+    window.addEventListener("scroll", onTopScroll, { passive: true });
+    topBtn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Efek interaktif hanya untuk pointer presisi (mouse/laptop); sentuh lewati
+    var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!fine) {
+      if (window.lucide) window.lucide.createIcons();
+      return;
+    }
+
+    // Spotlight glow mengikuti kursor (delegasi agar kartu dinamis ikut)
+    document.addEventListener("pointermove", function (e) {
+      var card = e.target && e.target.closest ? e.target.closest(".glow-card") : null;
+      if (!card) return;
+      var rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (((e.clientX - rect.left) / rect.width) * 100).toFixed(1) + "%");
+      card.style.setProperty("--my", (((e.clientY - rect.top) / rect.height) * 100).toFixed(1) + "%");
+    }, { passive: true });
+
+    // 3D tilt halus
+    document.addEventListener("pointermove", function (e) {
+      var card = e.target && e.target.closest ? e.target.closest(".tilt-card") : null;
+      if (!card) return;
+      var rect = card.getBoundingClientRect();
+      var px = (e.clientX - rect.left) / rect.width - 0.5;
+      var py = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = "perspective(900px) rotateX(" + (-py * 5).toFixed(2) + "deg) rotateY(" + (px * 6).toFixed(2) + "deg) translateY(-2px)";
+    }, { passive: true });
+    document.addEventListener("pointerout", function (e) {
+      var card = e.target && e.target.closest ? e.target.closest(".tilt-card") : null;
+      if (!card) return;
+      if (e.relatedTarget && card.contains(e.relatedTarget)) return;
+      card.style.transform = "";
+    });
+
+    // Magnetic button
+    document.addEventListener("pointermove", function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest(".magnetic-btn") : null;
+      if (!btn) return;
+      var rect = btn.getBoundingClientRect();
+      var px = (e.clientX - rect.left) / rect.width - 0.5;
+      var py = (e.clientY - rect.top) / rect.height - 0.5;
+      btn.style.transform = "translate(" + (px * 8).toFixed(1) + "px, " + (py * 6).toFixed(1) + "px)";
+    }, { passive: true });
+    document.addEventListener("pointerout", function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest(".magnetic-btn") : null;
+      if (!btn) return;
+      if (e.relatedTarget && btn.contains(e.relatedTarget)) return;
+      btn.style.transform = "";
+    });
 
     if (window.lucide) window.lucide.createIcons();
   }

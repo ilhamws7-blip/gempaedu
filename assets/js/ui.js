@@ -85,7 +85,7 @@
 
     return (
       '<article class="reveal group h-full">' +
-        '<a href="materi.html#' + encodeURIComponent(m.slug) + '" class="card-lift flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm shadow-slate-200/50">' +
+        '<a href="materi.html#' + encodeURIComponent(m.slug) + '" class="card-lift glow-card tilt-card flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm shadow-slate-200/50">' +
           '<div class="flex items-start justify-between gap-3">' +
             '<div class="flex h-12 w-12 items-center justify-center rounded-xl ' + t.icon + '">' +
               '<i data-lucide="' + (m.icon || cat.icon) + '" class="h-6 w-6"></i>' +

@@ -396,7 +396,7 @@
         return '<button type="button" data-s="' + si + '" data-p="' + pi + '" class="choice-skenario w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-left text-[12px] font-semibold text-slate-700 transition hover:border-emerald-300 hover:bg-emerald-50/60">' + p.text + "</button>";
       }).join("");
       return (
-        '<article class="reveal flex flex-col rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm" data-card="' + si + '">' +
+        <article class="reveal glow-card flex flex-col rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm" data-card="' + si + '">' +
         '<div class="flex items-center gap-2.5"><span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700"><i data-lucide="' + s.ikon + '" class="h-4 w-4"></i></span>' +
         '<h3 class="font-display text-[15px] font-bold text-navy-900">' + s.judul + "</h3></div>" +
         '<p class="mt-2 text-[12px] leading-relaxed text-slate-600">' + s.latar + "</p>" +

@@ -840,11 +840,90 @@ body {
   border-radius: 999px;
 }
 
+/* ---------- Premium UI (interaksi modern) ---------- */
+/* Glassmorphism nav diperkuat — dipasang via template (lihat layout.js) */
+.mobile-menu:not(.hidden) {
+  animation: menu-drop 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform-origin: top center;
+}
+@keyframes menu-drop {
+  from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Spotlight glow mengikuti kursor (var --mx/--my diatur JS) */
+.glow-card { position: relative; overflow: hidden; }
+.glow-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(16, 185, 129, 0.13), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.glow-card:hover::after { opacity: 1; }
+
+/* 3D tilt card — transform diatur JS */
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  will-change: transform;
+}
+
+/* Magnetic button — transform diatur JS */
+.magnetic-btn {
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease;
+  will-change: transform;
+}
+
+/* Hover angkat untuk kartu statis */
+.hover-lift { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+.hover-lift:hover { transform: translateY(-4px); box-shadow: 0 22px 44px -24px rgba(6, 78, 59, 0.32); border-color: #a7f3d0; }
+
+/* Tombol kembali ke atas */
+.back-to-top {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 90;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 78, 59, 0.92);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 14px 30px -12px rgba(6, 78, 59, 0.55);
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease, background 0.2s ease;
+  cursor: pointer;
+}
+.back-to-top.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+.back-to-top:hover { background: #059669; }
+
+/* Blok cahaya hero melayang perlahan */
+@keyframes blob-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(22px, -16px, 0) scale(1.05); }
+}
+.float-blob { animation: blob-drift 12s ease-in-out infinite alternate; }
+.float-blob-delay { animation: blob-drift 16s ease-in-out infinite alternate; animation-delay: -7s; }
+
+/* Kartu linimasa: hover angkat halus */
+.linimasa-card { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+.linimasa-card:hover { transform: translateY(-5px); box-shadow: 0 22px 44px -24px rgba(6, 78, 59, 0.3); border-color: #a7f3d0; }
+
 /* ---------- Reduced motion ---------- */
-/* Catatan: pita batik .batik-track sengaja dikecualikan karena
-   merupakan fitur gerak yang diminta secara eksplisit. */
+/* Catatan: .batik-track (pita), .float-blob (blob hero), dan .mobile-menu
+   dikecualikan karena merupakan efek yang diminta secara eksplisit;
+   animasi lainnya tetap menghormati preferensi sistem. */
 @media (prefers-reduced-motion: reduce) {
-  *:not(.batik-track), *::before, *::after {
+  *:not(.batik-track):not(.float-blob):not(.mobile-menu), *::before, *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
