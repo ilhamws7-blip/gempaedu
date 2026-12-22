@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jelajah Gempa Sumsel — GempaEdu</title>
+  <meta name="description" content="Jelajahi kejadian gempa di Sumatera Selatan dan OKU Timur dengan peta interaktif berbasis data BMKG, laboratorium gelombang seismik, dan skenario mitigasi berbasis lingkungan lokal." />
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Baloo+2:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              50: "#f0fdf4", 100: "#dcfce7", 200: "#bbf7d0", 300: "#86efac",
+              400: "#4ade80", 500: "#22c55e", 600: "#16a34a", 700: "#15803d",
+              800: "#166534", 900: "#14532d", 950: "#052e16"
+            },
+            blue: {
+              50: "#ecfdf5", 100: "#d1fae5", 200: "#a7f3d0", 300: "#6ee7b7",
+              400: "#34d399", 500: "#10b981", 600: "#059669", 700: "#047857",
+              800: "#065f46", 900: "#064e3b", 950: "#022c22"
+            },
+            sky: {
+              50: "#f0fdfa", 100: "#ccfbf1", 200: "#99f6e4", 300: "#5eead4",
+              400: "#2dd4bf", 500: "#14b8a6", 600: "#0d9488", 700: "#0f766e",
+              800: "#115e59", 900: "#134e4a", 950: "#042f2e"
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', "ui-sans-serif", "system-ui", "sans-serif"],
+            display: ['"Baloo 2"', '"Space Grotesk"', "sans-serif"]
+          },
+          boxShadow: {
+            soft: "0 24px 60px -30px rgba(6, 78, 59, 0.35)",
+            glow: "0 0 60px -12px rgba(45, 212, 191, 0.35)"
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body data-page="jelajah" class="bg-[#f3fcf7] font-sans text-slate-800 antialiased">
+  <div id="site-header"></div>
+
+  <main id="main-content" class="pb-20">
+    <!-- HERO -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-emerald-50 via-[#eefaf3] to-[#f3fcf7] pb-10 pt-32 lg:pt-36">
+      <div class="hero-grid pointer-events-none absolute inset-0"></div>
+      <div class="pointer-events-none absolute -left-20 top-0 h-72 w-72 rounded-full bg-teal-300/25 blur-3xl"></div>
+      <div class="pointer-events-none absolute right-0 top-16 h-80 w-80 rounded-full bg-amber-400/20 blur-3xl"></div>
+
+      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <nav class="flex items-center gap-2 text-[11.5px] text-slate-600" aria-label="Breadcrumb">
+          <a href="index.html" class="transition hover:text-emerald-700">Beranda</a>
+          <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
+          <span class="font-semibold text-emerald-700">Jelajah Gempa Sumsel</span>
+        </nav>
+
+        <div class="mt-6 max-w-3xl">
+          <span class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/80 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.18em] text-emerald-700">
+            <i data-lucide="map" class="h-3.5 w-3.5"></i>Muatan Lokal Sumatera Selatan · OKU Timur
+          </span>
+          <h1 class="mt-4 font-display text-3xl font-bold leading-tight tracking-tight text-navy-900 sm:text-4xl lg:text-[2.9rem]">
+            Jelajah Gempa <span class="text-emerald-600">Sumsel.</span>
+          </h1>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600">
+            Amati kejadian gempa di sekitar Sumatera Selatan lewat peta interaktif berbasis data resmi BMKG, lalu bereksperimen di Laboratorium Gelombang Seismik, dan uji kesiapsiagaanmu dalam skenario lingkungan OKU Timur.
+          </p>
+        </div>
+        <!-- ornamen songket tipis -->
+        <div class="songket-ornament mt-6" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- PETA KEJADIAN GEMPA -->
+    <section id="peta" class="scroll-mt-28 pt-8">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div class="reveal max-w-2xl">
+            <div class="flex items-center gap-3">
+              <span class="h-1 w-8 rounded-full bg-amber-400"></span>
+              <span class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-emerald-700">Peta Interaktif</span>
+            </div>
+            <h2 class="mt-3 font-display text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">Kejadian gempa di sekitar kita</h2>
+            <p class="mt-2 text-[13.5px] leading-relaxed text-slate-600">Penanda biru–hijau menunjukkan gempa terasa (data resmi BMKG, diperbarui berkala). Klik penanda untuk melihat magnitudo, kedalaman, waktu, dan wilayah yang merasakannya.</p>
+          </div>
+          <div id="map-status" class="flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-3 py-1.5 text-[11px] font-bold text-emerald-700 shadow-sm">
+            <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-500"></span>Memuat data BMKG…
+          </div>
+        </div>
+
+        <div class="mt-6 grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+          <!-- MAP -->
+          <div class="reveal">
+            <div id="gempa-map" class="h-[440px] w-full rounded-2xl border border-emerald-100 shadow-soft lg:h-[500px]" role="application" aria-label="Peta kejadian gempa Sumatera Selatan"></div>
+            <div class="mt-3 flex flex-wrap items-center gap-3 text-[10.5px] font-semibold text-slate-600">
+              <span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full" style="background:#22c55e"></span>M &lt; 3</span>
+              <span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full" style="background:#f59e0b"></span>M 3 – 4,9</span>
+              <span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full" style="background:#ea580c"></span>M 5 – 5,9</span>
+              <span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full" style="background:#dc2626"></span>M ≥ 6</span>
+              <span class="flex items-center gap-1.5"><span class="flex h-3 w-3 items-center justify-center rounded-full border-2 border-emerald-600 bg-white"></span>OKU Timur</span>
+              <span class="ml-auto text-slate-400">Peta dasar © OpenStreetMap</span>
+            </div>
+          </div>
+
+          <!-- PANEL -->
+          <div class="reveal space-y-4">
+            <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+              <div class="flex items-center justify-between">
+                <p class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-500">Filter kejadian</p>
+                <i data-lucide="filter" class="h-3.5 w-3.5 text-emerald-600"></i>
+              </div>
+              <div class="mt-3 grid grid-cols-2 gap-2 text-[11px] font-bold">
+                <select id="filter-wilayah" class="rounded-lg border border-emerald-200 bg-white px-2.5 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-200">
+                  <option value="semua" selected>Seluruh Indonesia</option>
+                  <option value="sumsel">Sumsel &amp; sekitarnya</option>
+                </select>
+                <select id="filter-mag" class="rounded-lg border border-emerald-200 bg-white px-2.5 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-200">
+                  <option value="0">Semua magnitudo</option>
+                  <option value="3">M ≥ 3</option>
+                  <option value="4">M ≥ 4</option>
+                  <option value="5">M ≥ 5</option>
+                </select>
+                <select id="filter-waktu" class="col-span-2 rounded-lg border border-emerald-200 bg-white px-2.5 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-200">
+                  <option value="7">7 hari terakhir</option>
+                  <option value="30" selected>30 hari terakhir</option>
+                  <option value="9999">Semua waktu (maks. data feed)</option>
+                </select>
+              </div>
+              <p class="mt-3 text-[10.5px] leading-relaxed text-slate-500">Catatan: feed BMKG yang ditampilkan memuat gempa yang <em>dirasakan</em>, sehingga jumlah kejadiannya lebih sedikit daripada seluruh gempa tercatat.</p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+              <div class="flex items-center justify-between">
+                <p class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-500">Daftar kejadian</p>
+                <span id="quake-count" class="rounded-full bg-emerald-50 px-2 py-0.5 text-[9.5px] font-bold text-emerald-700">0</span>
+              </div>
+              <ul id="quake-list" class="mt-3 max-h-[300px] space-y-2 overflow-y-auto pr-1"></ul>
+            </div>
+
+            <div class="rounded-2xl border border-emerald-100 bg-gradient-to-br from-emerald-50 to-teal-50 p-5">
+              <div class="flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.14em] text-emerald-700"><i data-lucide="lightbulb" class="h-3.5 w-3.5"></i>Mengapa gempa banyak di Barisan Sumatera?</div>
+              <p class="mt-2 text-[12px] leading-relaxed text-slate-600">Sumatera berada di zona pertemuan lempeng Indo-Australia dan Eurasia. Lempeng Indo-Australia menunjam di bawah Sumatera (subduksi) dan membentuk sesar Sumatera yang memanjang di sepanjang Barisan. Karena itu gempa cenderung berderet di barat–daya pulau, dari sisi Samudra Hindia hingga punggung Barisan. Untuk data lengkap, lihat <a class="font-bold text-emerald-700 underline underline-offset-2" href="https://www.bmkg.go.id/gempabumi-tsunami" target="_blank" rel="noopener">situs gempabumi BMKG</a> dan <a class="font-bold text-emerald-700 underline underline-offset-2" href="https://inarisk.bnpb.go.id/" target="_blank" rel="noopener">InaRISK BNPB</a>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LABORATORIUM GELOMBANG SEISMIK -->
+    <section id="lab" class="scroll-mt-28 pt-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal max-w-2xl">
+          <div class="flex items-center gap-3">
+            <span class="h-1 w-8 rounded-full bg-amber-400"></span>
+            <span class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-emerald-700">Laboratorium Fisika</span>
+          </div>
+          <h2 class="mt-3 font-display text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">Laboratorium Gelombang Seismik</h2>
+          <p class="mt-2 text-[13.5px] leading-relaxed text-slate-600">Ubah parameter di sebelah kiri, lalu amati perambatan gelombang P, S, dan permukaan serta waktu tibanya di stasiun pengamatan. Semua hitungan memakai model perambatan sederhana — <strong>model edukatif, bukan prediksi dampak gempa nyata</strong>.</p>
+        </div>
+
+        <div class="mt-6 grid gap-6 lg:grid-cols-[0.9fr_1.4fr]">
+          <!-- CONTROLS -->
+          <div class="reveal rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
+            <p class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-500">Parameter eksperimen</p>
+
+            <div class="mt-4 space-y-5">
+              <div>
+                <div class="flex items-center justify-between text-[11.5px] font-bold text-slate-700"><label for="lab-mag">Magnitudo (M<sub>w</sub>)</label><output id="out-mag" class="font-mono text-emerald-700">5,0</output></div>
+                <input id="lab-mag" type="range" min="2" max="8" step="0.1" value="5" class="mt-2 w-full accent-emerald-600" />
+                <p class="mt-1 text-[10px] text-slate-500">log₁₀ E = 4,8 + 1,5 M (E dalam joule, relasi Gutenberg–Richter)</p>
+              </div>
+              <div>
+                <div class="flex items-center justify-between text-[11.5px] font-bold text-slate-700"><label for="lab-depth">Kedalaman hiposenter (h)</label><output id="out-depth" class="font-mono text-emerald-700">30 km</output></div>
+                <input id="lab-depth" type="range" min="5" max="300" step="5" value="30" class="mt-2 w-full accent-emerald-600" />
+              </div>
+              <div>
+                <div class="flex items-center justify-between text-[11.5px] font-bold text-slate-700"><label for="lab-dist">Jarak stasiun dari episenter (d)</label><output id="out-dist" class="font-mono text-emerald-700">120 km</output></div>
+                <input id="lab-dist" type="range" min="10" max="600" step="5" value="120" class="mt-2 w-full accent-emerald-600" />
+              </div>
+              <div>
+                <div class="flex items-center justify-between text-[11.5px] font-bold text-slate-700"><label for="lab-vp">Kecepatan gelombang P (v<sub>P</sub>)</label><output id="out-vp" class="font-mono text-emerald-700">6,0 km/s</output></div>
+                <input id="lab-vp" type="range" min="4" max="8" step="0.1" value="6" class="mt-2 w-full accent-emerald-600" />
+              </div>
+              <div>
+                <div class="flex items-center justify-between text-[11.5px] font-bold text-slate-700"><label for="lab-vs">Kecepatan gelombang S (v<sub>S</sub>)</label><output id="out-vs" class="font-mono text-emerald-700">3,5 km/s</output></div>
+                <input id="lab-vs" type="range" min="2" max="4.5" step="0.1" value="3.5" class="mt-2 w-full accent-emerald-600" />
+              </div>
+            </div>
+
+            <div class="mt-5 rounded-xl border border-emerald-100 bg-emerald-50/70 p-4 text-[12px] leading-relaxed text-slate-700">
+              <p class="font-bold text-navy-900"><i data-lucide="timer" class="mr-1 inline h-3.5 w-3.5 text-emerald-600"></i>Hasil waktu tiba</p>
+              <div class="mt-2 grid grid-cols-3 gap-2 text-center">
+                <div class="rounded-lg bg-white p-2 shadow-sm"><p class="text-[9px] font-extrabold uppercase tracking-wider text-teal-600">Gelombang P</p><p id="res-tp" class="font-mono text-[15px] font-bold text-navy-900">—</p></div>
+                <div class="rounded-lg bg-white p-2 shadow-sm"><p class="text-[9px] font-extrabold uppercase tracking-wider text-amber-600">Gelombang S</p><p id="res-ts" class="font-mono text-[15px] font-bold text-navy-900">—</p></div>
+                <div class="rounded-lg bg-white p-2 shadow-sm"><p class="text-[9px] font-extrabold uppercase tracking-wider text-emerald-700">Selisih S−P</p><p id="res-dt" class="font-mono text-[15px] font-bold text-navy-900">—</p></div>
+              </div>
+              <p id="lab-explain" class="mt-3 text-[11.5px] text-slate-600"></p>
+            </div>
+
+            <div class="mt-3 rounded-xl bg-slate-50 p-4 text-[11px] leading-relaxed text-slate-600">
+              <p class="font-bold text-navy-900">Rumus yang dipakai</p>
+              <p class="mt-1">t<sub>P</sub> = d / v<sub>P</sub> &nbsp;·&nbsp; t<sub>S</sub> = d / v<sub>S</sub> &nbsp;·&nbsp; d ≈ (t<sub>S</sub> − t<sub>P</sub>) · v<sub>P</sub>v<sub>S</sub> / (v<sub>P</sub> − v<sub>S</sub>) — rumus terakhir adalah cara seismolog memperkirakan jarak episenter dari selisih waktu P–S di satu stasiun.</p>
+            </div>
+          </div>
+
+          <!-- VISUALS -->
+          <div class="reveal space-y-5">
+            <div class="overflow-hidden rounded-2xl border border-slate-200/80 bg-[#f6fef9] p-5 shadow-sm">
+              <div class="flex items-center justify-between">
+                <p class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-500">Penampang perambatan gelombang</p>
+                <button type="button" id="lab-replay" class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-white px-3 py-1.5 text-[11px] font-bold text-emerald-700 transition hover:border-emerald-400"><i data-lucide="rotate-ccw" class="h-3 w-3"></i>Jalankan ulang</button>
+              </div>
+              <svg id="lab-svg" viewBox="0 0 720 240" class="mt-2 w-full" role="img" aria-label="Animasi perambatan gelombang P, S, dan permukaan dari hiposenter ke stasiun">
+                <defs>
+                  <linearGradient id="lab-sky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#ecfdf5" /><stop offset="1" stop-color="#f0fdfa" />
+                  </linearGradient>
+                </defs>
+                <rect x="0" y="0" width="720" height="240" fill="url(#lab-sky)" />
+                <rect x="0" y="150" width="720" height="90" fill="#d3efdd" />
+                <line x1="0" y1="150" x2="720" y2="150" stroke="#9ad8b6" stroke-width="2" />
+                <text x="12" y="168" font-size="11" font-weight="700" fill="#4b6b5d">Permukaan tanah</text>
+                <!-- stasiun -->
+                <g id="lab-station">
+                  <polygon points="640,150 640,96 668,84 696,96 696,150" fill="#ffffff" stroke="#8fceae" stroke-width="2" />
+                  <rect x="632" y="150" width="72" height="6" rx="3" fill="#4b6b5d" />
+                  <text x="668" y="176" font-size="11" font-weight="800" fill="#064e3b" text-anchor="middle">STASIUN</text>
+                </g>
+                <!-- episenter marker (di permukaan) -->
+                <g id="lab-epi">
+                  <circle cx="90" cy="150" r="5" fill="#ea580c" />
+                  <text x="90" y="140" font-size="10.5" font-weight="800" fill="#064e3b" text-anchor="middle">EPISENTER</text>
+                </g>
+                <!-- hiposenter -->
+                <g id="lab-hypo">
+                  <circle cx="90" cy="215" r="6" fill="#dc2626" />
+                  <text x="90" y="236" font-size="10.5" font-weight="800" fill="#7f1d1d" text-anchor="middle">HIPOSENTER</text>
+                </g>
+                <!-- wave rings -->
+                <circle id="ring-p" cx="90" cy="215" r="0" fill="none" stroke="#0d9488" stroke-width="2.5" />
+                <circle id="ring-s" cx="90" cy="215" r="0" fill="none" stroke="#f59e0b" stroke-width="2.5" />
+                <circle id="ring-surf" cx="90" cy="150" r="0" fill="none" stroke="#16a34a" stroke-width="2.5" />
+                <!-- garis jarak -->
+                <line id="lab-beam" x1="90" y1="215" x2="668" y2="120" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 6" />
+                <text id="lab-dist-label" x="380" y="96" font-size="11" font-weight="800" fill="#475569" text-anchor="middle">d = 120 km</text>
+                <text x="150" y="212" font-size="10.5" font-weight="700" fill="#0f766e">gelombang P</text>
+                <text x="150" y="228" font-size="10.5" font-weight="700" fill="#b45309">gelombang S</text>
+              </svg>
+              <p class="mt-2 text-[10.5px] text-slate-500">Animasi dipercepat (waktu dipadatkan) agar terlihat. Ring teal = P, ring kuning = S, ring hijau = gelombang permukaan yang merambat di permukaan tanah.</p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+              <p class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-500">Rekaman stasiun (diagram waktu tiba)</p>
+              <svg id="lab-chart" viewBox="0 0 720 170" class="mt-2 w-full" role="img" aria-label="Grafik waktu tiba gelombang P, S, dan permukaan">
+                <line x1="56" y1="140" x2="700" y2="140" stroke="#94a3b8" stroke-width="2" />
+                <line x1="56" y1="18" x2="56" y2="140" stroke="#94a3b8" stroke-width="2" />
+                <text x="700" y="158" font-size="10.5" font-weight="700" fill="#475569" text-anchor="end">waktu (detik)</text>
+                <text x="30" y="80" font-size="10.5" font-weight="700" fill="#475569" transform="rotate(-90 30 80)" text-anchor="middle">getaran</text>
+                <g id="chart-trace"></g>
+                <g id="chart-marks"></g>
+              </svg>
+              <div class="mt-1 flex flex-wrap gap-3 text-[10.5px] font-bold">
+                <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full" style="background:#0d9488"></span>t<sub>P</sub> = <span id="mark-tp">—</span> s</span>
+                <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full" style="background:#f59e0b"></span>t<sub>S</sub> = <span id="mark-ts">—</span> s</span>
+                <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full" style="background:#16a34a"></span>t<sub>permukaan</sub> = <span id="mark-tsurf">—</span> s</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKENARIO LOKAL -->
+    <section id="skenario" class="scroll-mt-28 pt-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal max-w-2xl">
+          <div class="flex items-center gap-3">
+            <span class="h-1 w-8 rounded-full bg-amber-400"></span>
+            <span class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-emerald-700">Skenario OKU Timur</span>
+          </div>
+          <h2 class="mt-3 font-display text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">Uji kesiapsiagaanmu di lingkungan sehari-hari</h2>
+          <p class="mt-2 text-[13.5px] leading-relaxed text-slate-600">Pilih tindakan yang paling tepat. Setiap jawaban diberi penjelasan, alasan ilmiah, dan konsekuensinya — merujuk anjuran BMKG &amp; BNPB: <strong>Drop, Cover, Hold On</strong>, jauhi kaca dan benda jatuh, evakuasi lewat tangga, dan hindari sumber api.</p>
+        </div>
+
+        <div id="skenario-cards" class="mt-6 grid gap-5 lg:grid-cols-3"></div>
+        <div class="reveal mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-emerald-100 bg-gradient-to-br from-emerald-50 to-teal-50 p-5">
+          <p class="text-[12px] font-bold text-navy-900">Skor pemahamanmu: <span id="skenario-score" class="font-mono text-lg text-emerald-700">0 / 0</span></p>
+          <p id="skenario-feedback" class="text-[12px] text-slate-600">Jawab ketiga skenario untuk melihat ringkasan.</p>
+          <button type="button" id="skenario-reset" class="ml-auto inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-white px-3 py-1.5 text-[11px] font-bold text-emerald-700 transition hover:border-emerald-400"><i data-lucide="rotate-ccw" class="h-3 w-3"></i>Ulangi</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTEKS OKU TIMUR -->
+    <section id="oku-timur" class="scroll-mt-28 pt-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+          <div class="reveal">
+            <div class="flex items-center gap-3">
+              <span class="h-1 w-8 rounded-full bg-amber-400"></span>
+              <span class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-emerald-700">Konteks Lokal</span>
+            </div>
+            <h2 class="mt-3 font-display text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">Mengapa gempa bisa dirasakan jauh dari pusatnya?</h2>
+            <p class="mt-3 text-[13.5px] leading-relaxed text-slate-600">Bayangkan seorang siswa di sekolah di Kabupaten OKU Timur. Saat itu terjadi gempa di wilayah lain di Sumatera Selatan. Meski episenternya jauh, getaran tetap bisa terasa. Ini rantai fisikanya:</p>
+            <ol class="mt-4 space-y-2.5 text-[13px] leading-relaxed text-slate-600">
+              <li class="flex gap-2.5"><span class="flex h-5 w-5 flex-none items-center justify-center rounded-full bg-emerald-100 text-[10px] font-extrabold text-emerald-700">1</span><span><strong>Episenter</strong> di permukaan tepat di atas <strong>hiposenter</strong> (titik pelepasan energi di dalam bumi).</span></li>
+              <li class="flex gap-2.5"><span class="flex h-5 w-5 flex-none items-center justify-center rounded-full bg-emerald-100 text-[10px] font-extrabold text-emerald-700">2</span><span>Energi merambat sebagai <strong>gelombang seismik</strong> ke segala arah — P paling cepat, S lebih lambat namun beramplitudo besar, gelombang permukaan menyusul.</span></li>
+              <li class="flex gap-2.5"><span class="flex h-5 w-5 flex-none items-center justify-center rounded-full bg-emerald-100 text-[10px] font-extrabold text-emerald-700">3</span><span>Semakin jauh stasiun dari episenter, <strong>waktu tiba makin terlambat</strong> dan amplitudonya menurun karena energi menyebar (tapi tetap bisa dirasakan, terutama gempa besar).</span></li>
+              <li class="flex gap-2.5"><span class="flex h-5 w-5 flex-none items-center justify-center rounded-full bg-emerald-100 text-[10px] font-extrabold text-emerald-700">4</span><span>Jenis tanah memengaruhi rasa: sedimen lunak dan daerah dataran (misalnya area persawahan &amp; permukiman di OKU Timur) bisa mengalami <strong>amplifikasi</strong> — guncangan terasa lebih lama/kuat dibanding di batuan keras.</span></li>
+              <li class="flex gap-2.5"><span class="flex h-5 w-5 flex-none items-center justify-center rounded-full bg-emerald-100 text-[10px] font-extrabold text-emerald-700">5</span><span>Karena itu laporan BMKG menyebut wilayah mana saja yang <strong>merasakan gempa</strong> beserta skala MMI-nya.</span></li>
+            </ol>
+
+            <div class="mt-5 rounded-2xl border border-amber-200/70 bg-amber-50/70 p-5">
+              <div class="flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.14em] text-amber-700"><i data-lucide="pencil-line" class="h-3.5 w-3.5"></i>Pertanyaan reflektif</div>
+              <ol class="mt-2 list-decimal space-y-1.5 pl-4 text-[12.5px] leading-relaxed text-amber-900/90">
+                <li>Gunakan data di peta: gempa mana yang paling dekat dengan OKU Timur, dan berapa selisih waktu P–S yang dirasakan di sana?</li>
+                <li>Mengapa dua desa yang jaraknya sama dari episenter bisa merasakan guncangan berbeda?</li>
+                <li>Jika v<sub>P</sub> = 6 km/s dan v<sub>S</sub> = 3,5 km/s, selisih waktu tiba di OKU Timur 20 s — perkirakan jarak episenter menggunakan rumus di Laboratorium.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="reveal space-y-5">
+            <!-- kartu profil OKU Timur -->
+            <div class="overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-soft">
+              <div class="relative bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-600 p-6 text-white">
+                <div class="songket-ornament absolute inset-x-0 top-0 h-2 opacity-80"></div>
+                <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-emerald-100">Muatan lokal</p>
+                <h3 class="mt-1 font-display text-xl font-bold">Kabupaten OKU Timur</h3>
+                <p class="mt-1 text-[12.5px] text-emerald-50/90">Bagian timur Provinsi Sumatera Selatan · ibu kota: Martapura · karakter wilayah pedesaan, persawahan, dan permukiman tepi sungai.</p>
+                <svg viewBox="0 0 220 70" class="mt-3 w-full" role="img" aria-label="Ilustrasi Rumah Limas Sumatera Selatan">
+                  <g fill="none" stroke="#d9f7e6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M30 60 L30 34 L110 34 L110 60" fill="rgba(255,255,255,.12)" />
+                    <path d="M24 34 L70 10 L116 34" fill="rgba(255,255,255,.12)" />
+                    <path d="M116 34 L160 22 L160 60 L110 60" fill="rgba(255,255,255,.08)" />
+                    <path d="M116 34 L138 4 L162 22" fill="rgba(255,255,255,.08)" />
+                    <path d="M44 60 L44 46 L62 46 L62 60" />
+                    <path d="M80 60 L80 44 L100 44 L100 60" />
+                    <path d="M132 60 L132 44 L148 44 L148 60" />
+                    <path d="M20 60 L170 60" stroke-width="3" />
+                  </g>
+                  <text x="110" y="68" font-size="9" font-weight="700" fill="#d9f7e6" text-anchor="middle">Ilustrasi Rumah Limas — identitas budaya Sumatera Selatan</text>
+                </svg>
+              </div>
+              <div class="space-y-3 p-5 text-[12.5px] leading-relaxed text-slate-600">
+                <p class="flex gap-2.5"><i data-lucide="land-plot" class="mt-0.5 h-4 w-4 flex-none text-emerald-600"></i><span>Ringkasan pembelajaran: lingkungan pedesaan dan persawahan dipakai sebagai <strong>contoh konteks</strong> gelombang, amplifikasi tanah, dan jalur evakuasi ke lapangan terbuka — bukan sebagai pernyataan tingkat risiko seragam se-Kabupaten.</span></p>
+                <p class="flex gap-2.5"><i data-lucide="shield-check" class="mt-0.5 h-4 w-4 flex-none text-emerald-600"></i><span>Data resmi (gempa, sesar, peta, risiko) berasal dari <strong>BMKG, Badan Geologi/PVMBG, BIG</strong>, dan <strong>BNPB/InaRISK</strong>. Situs ini bukan sumber peringatan dini — selalu ikuti kanal resmi.</span></p>
+                <p class="flex gap-2.5"><i data-lucide="image" class="mt-0.5 h-4 w-4 flex-none text-emerald-600"></i><span>Kartu di bawah menunggu foto asli OKU Timur dari Anda; sebelum tersedia, tampil sebagai bingkai placeholder.</span></p>
+              </div>
+            </div>
+
+            <!-- placeholder foto lokal -->
+            <div class="grid grid-cols-2 gap-4">
+              <figure data-photo-slot="oku-timur-sawah.jpg" class="photo-slot">
+                <img data-photo="oku-timur-sawah.jpg" alt="Persawahan di OKU Timur" class="hidden w-full object-cover" />
+                <div class="photo-ph flex aspect-[4/3] flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-emerald-300 bg-emerald-50/60 p-4 text-center">
+                  <i data-lucide="image-plus" class="h-6 w-6 text-emerald-500"></i>
+                  <p class="text-[10.5px] font-bold text-emerald-800">Persawahan OKU Timur</p>
+                  <p class="text-[9.5px] text-emerald-700/80">assets/img/oku-timur-sawah.jpg</p>
+                </div>
+                <figcaption class="mt-1 text-[9.5px] text-slate-500">Konteks amplifikasi tanah &amp; jalur evakuasi</figcaption>
+              </figure>
+              <figure data-photo-slot="rumah-limas.jpg" class="photo-slot">
+                <img data-photo="rumah-limas.jpg" alt="Rumah Limas Sumatera Selatan" class="hidden w-full object-cover" />
+                <div class="photo-ph flex aspect-[4/3] flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-amber-300 bg-amber-50/60 p-4 text-center">
+                  <i data-lucide="image-plus" class="h-6 w-6 text-amber-500"></i>
+                  <p class="text-[10.5px] font-bold text-amber-800">Rumah Limas Sumsel</p>
+                  <p class="text-[9.5px] text-amber-700/80">assets/img/rumah-limas.jpg</p>
+                </div>
+                <figcaption class="mt-1 text-[9.5px] text-slate-500">Identitas budaya lokal</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="songket-ornament mt-14" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/store.js" defer></script>
+  <script src="assets/js/supabase-config.js" defer></script>
+  <script src="assets/js/supabase-client.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/layout.js" defer></script>
+  <script src="assets/js/jelajah.js" defer></script>
+</body>
+</html>

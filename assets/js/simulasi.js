@@ -523,6 +523,28 @@
     });
     window.addEventListener("beforeunload", stopSpeaking);
 
+    /* ---- pemilih lingkungan simulasi (muatan lokal OKU Timur) ---- */
+    var ENV_TIPS = {
+      kelas: "Ruang kelas: latihan Drop, Cover, Hold On dan evakuasi lewat tangga darurat.",
+      desa: "Pedesaan OKU Timur: perhatikan persawahan dan lapangan terbuka — titik kumpul jauh dari bangunan dan tiang listrik.",
+      kota: "Permukiman: amati rumah rapat — jauhi dinding tak diperkuat, dan berlindung di area terbuka saat evakuasi."
+    };
+    var envBtns = document.querySelectorAll(".env-btn");
+    var envTip = document.getElementById("env-tip");
+    envBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var env = btn.getAttribute("data-env");
+        if (window.showToast) window.showToast("Lingkungan diganti: " + btn.textContent.trim(), "info");
+        envBtns.forEach(function (b) {
+          var active = b === btn;
+          b.className = "env-btn rounded-full border px-3 py-1.5 text-[11px] font-bold transition " +
+            (active ? "border-emerald-500 bg-emerald-600 text-white" : "border-emerald-200 bg-white text-slate-600 hover:border-emerald-400 hover:text-emerald-700");
+        });
+        if (envTip) envTip.textContent = ENV_TIPS[env] || "";
+        window.dispatchEvent(new CustomEvent("sim:env", { detail: { env: env } }));
+      });
+    });
+
     var fullscreen = document.getElementById("fullscreen-btn");
     if (fullscreen) {
       fullscreen.addEventListener("click", function () {

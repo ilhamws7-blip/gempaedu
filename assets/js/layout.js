@@ -7,8 +7,9 @@
   var LINKS = [
     { page: "home", label: "Beranda", href: "index.html" },
     { page: "materi", label: "Materi", href: "materi.html" },
+    { page: "jelajah", label: "Jelajah Gempa", href: "jelajah.html" },
     { page: "simulasi", label: "Simulasi 3D", href: "simulasi.html" },
-    { page: "publikasi", label: "Publikasi", href: "index.html#publikasi" },
+    { page: "publikasi", label: "Tontonan", href: "index.html#publikasi" },
     { page: "kontak", label: "Kontak", href: "index.html#kontak" }
   ];
 

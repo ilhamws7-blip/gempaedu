@@ -1,0 +1,4 @@
+{
+  "catatan": "Daftar foto lokal yang tersedia di assets/img/. Saat Anda menyediakan foto asli OKU Timur, tambahkan nama filenya di array 'foto' berikut dan taruh file di assets/img/ — slot foto di jelajah.html akan otomatis memakainya.",
+  "foto": []
+}

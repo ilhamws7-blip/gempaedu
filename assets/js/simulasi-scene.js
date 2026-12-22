@@ -32,6 +32,14 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
   const ASSEMBLY = { x: 11.7, z: 1.2, radius: 1.05 };
   const DOOR_INSIDE = { x: 7.15, z: 1.6 };
   const DOOR_OUTSIDE = { x: 8.8, z: 1.6 };
+  /* ---- Lingkungan simulasi (kelas / desa OKU Timur / permukiman) ---- */
+  let currentEnv = "kelas";
+  let ENV_ANCHORS = {
+    kelas: { doorIn: DOOR_INSIDE, doorOut: DOOR_OUTSIDE, assembly: ASSEMBLY, cam: { pos: [10.6, 8.4, 16.2], target: [2.1, 1.35, 0.7] } },
+    desa: { doorIn: { x: 6.0, z: 0.4 }, doorOut: { x: 7.6, z: 0.4 }, assembly: { x: 11.6, z: 0.6, radius: 1.05 }, cam: { pos: [11.5, 9.5, 15.5], target: [2.2, 1.1, 0.9] } },
+    kota: { doorIn: { x: 5.8, z: 0.4 }, doorOut: { x: 7.4, z: 0.4 }, assembly: { x: 11.4, z: 0.8, radius: 1.05 }, cam: { pos: [11.0, 9.0, 15.0], target: [2.0, 1.1, 0.9] } }
+  };
+  let anchors = ENV_ANCHORS.kelas;
 
   const clockRef = { t: 0 };
 
@@ -358,6 +366,207 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
     });
   }
 
+  /* ---------------- lingkungan luar: desa OKU Timur & permukiman ---------------- */
+  function disposeGroup(group) {
+    if (!group) return;
+    scene.remove(group);
+    group.traverse(function (obj) {
+      if (obj.geometry) obj.geometry.dispose();
+      if (obj.material) {
+        (Array.isArray(obj.material) ? obj.material : [obj.material]).forEach(function (m) {
+          if (m.map) m.map.dispose();
+          m.dispose();
+        });
+      }
+    });
+  }
+
+  function clearEnvironment() {
+    clearCast();
+    disposeGroup(roomGroup);
+    roomGroup = null;
+  }
+
+  function clearCast() {
+    characters.length = 0;
+    rosters.length = 0;
+  }
+
+  function addCast(group) {
+    window.GEMPA_DATA.characters.forEach(function (def, index) {
+      const character = buildCharacter(def, index);
+      group.add(character);
+      characters.push(character);
+      rosters.push(character);
+    });
+  }
+
+  function houseLimas(x, z, bodyColor, roofColor, scale) {
+    const s = scale || 1;
+    const body = new THREE.Mesh(new THREE.BoxGeometry(2.6 * s, 1.6 * s, 2.2 * s), mat(bodyColor, { roughness: 0.9 }));
+    body.position.set(x, 0.8 * s, z);
+    roomGroup.add(body);
+
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(2.15 * s, 1.35 * s, 4), mat(roofColor, { roughness: 0.75 }));
+    roof.position.set(x, 1.6 * s + 0.67 * s, z);
+    roof.rotation.y = Math.PI / 4;
+    roomGroup.add(roof);
+
+    const win = new THREE.Mesh(new THREE.BoxGeometry(0.55 * s, 0.5 * s, 0.05 * s), mat(0xfff7d6));
+    win.position.set(x + 0.6 * s, 0.95 * s, z + 1.11 * s);
+    roomGroup.add(win);
+
+    const door = new THREE.Mesh(new THREE.BoxGeometry(0.6 * s, 1.05 * s, 0.06 * s), mat(0x6b4423, { roughness: 0.8 }));
+    door.position.set(x - 0.55 * s, 0.55 * s, z + 1.11 * s);
+    roomGroup.add(door);
+  }
+
+  function palmTree(x, z, scale) {
+    const s = scale || 1;
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.07 * s, 0.11 * s, 2.4 * s, 7), mat(0x8a6b45, { roughness: 0.95 }));
+    trunk.position.set(x, 1.2 * s, z);
+    roomGroup.add(trunk);
+
+    const leafGeo = new THREE.ConeGeometry(0.5 * s, 1.5 * s, 5);
+    for (let i = 0; i < 5; i++) {
+      const leaf = new THREE.Mesh(leafGeo, mat(0x2f8f57, { roughness: 0.85 }));
+      const ang = (i / 5) * Math.PI * 2;
+      leaf.position.set(x + Math.cos(ang) * 0.42 * s, 2.55 * s, z + Math.sin(ang) * 0.42 * s);
+      leaf.rotation.set(Math.cos(ang) * 0.7, ang, -Math.sin(ang) * 0.7);
+      roomGroup.add(leaf);
+    }
+  }
+
+  function assemblyField(x, z) {
+    const field = new THREE.Mesh(new THREE.CircleGeometry(2.6, 28), mat(0x8fd6a8, { roughness: 1 }));
+    field.rotation.x = -Math.PI / 2;
+    field.position.set(x, 0.02, z);
+    roomGroup.add(field);
+
+    const ring = new THREE.Mesh(new THREE.RingGeometry(2.0, 2.18, 32), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8, side: THREE.DoubleSide }));
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.set(x, 0.03, z);
+    roomGroup.add(ring);
+
+    const sign = signSprite("TITIK KUMPUL", "#065f46", "#d1fae5");
+    sign.position.set(x, 2.6, z);
+    roomGroup.add(sign);
+  }
+
+  function buildDesa() {
+    roomGroup = new THREE.Group();
+    scene.add(roomGroup);
+
+    // tanah & sawah
+    const ground = new THREE.Mesh(new THREE.BoxGeometry(26, 0.1, 20), mat(0x7cc47f, { roughness: 1 }));
+    ground.position.set(2, -0.05, 1);
+    roomGroup.add(ground);
+
+    const sawahA = new THREE.Mesh(new THREE.BoxGeometry(10, 0.06, 4.6), mat(0x6bbd72, { roughness: 1 }));
+    sawahA.position.set(-5.5, 0.03, -5.6);
+    roomGroup.add(sawahA);
+    const sawahB = sawahA.clone();
+    sawahB.position.set(-5.5, 0.03, 4.4);
+    roomGroup.add(sawahB);
+
+    // jalan desa
+    const road = new THREE.Mesh(new THREE.BoxGeometry(26, 0.04, 2.6), mat(0xb59a6d, { roughness: 1 }));
+    road.position.set(2, 0.025, 1.4);
+    roomGroup.add(road);
+
+    // rumah warga bergaya limas
+    houseLimas(-4.4, -1.9, 0xf2e7d5, 0x7a4f2b, 1.05);
+    houseLimas(-0.6, -2.2, 0xefe0c8, 0x8a5a33, 0.9);
+    houseLimas(3.2, -2.1, 0xf5ecd8, 0x6f4526, 1.0);
+    houseLimas(-2.2, 3.9, 0xf0e4cf, 0x7d5230, 0.85);
+
+    // sekolah sederhana
+    const school = new THREE.Mesh(new THREE.BoxGeometry(5.2, 2.1, 2.4), mat(0xe9f4e2, { roughness: 0.85 }));
+    school.position.set(5.4, 1.05, -2.4);
+    roomGroup.add(school);
+    const schoolRoof = new THREE.Mesh(new THREE.BoxGeometry(5.7, 0.16, 2.9), mat(0x2f8f57, { roughness: 0.6 }));
+    schoolRoof.position.set(5.4, 2.18, -2.4);
+    roomGroup.add(schoolRoof);
+    const schoolSign = signSprite("SEKOLAH", "#047857", "#ecfdf5");
+    schoolSign.position.set(5.4, 2.75, -2.4);
+    roomGroup.add(schoolSign);
+
+    // pepohonan
+    palmTree(-7.3, 1.0, 1.0);
+    palmTree(9.6, 2.9, 0.9);
+    palmTree(8.2, -4.6, 1.05);
+    palmTree(-6.6, -4.3, 0.85);
+
+    // titik kumpul
+    assemblyField(11.6, 0.6);
+    addCast(roomGroup);
+  }
+
+  function buildKota() {
+    roomGroup = new THREE.Group();
+    scene.add(roomGroup);
+
+    // permukaan permukiman
+    const ground = new THREE.Mesh(new THREE.BoxGeometry(26, 0.1, 20), mat(0xb9d8b1, { roughness: 1 }));
+    ground.position.set(2, -0.05, 1);
+    roomGroup.add(ground);
+
+    // jalan grid
+    const roadV = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.04, 20), mat(0xb59a6d, { roughness: 1 }));
+    roadV.position.set(1.2, 0.025, 1);
+    roomGroup.add(roadV);
+    const roadH = new THREE.Mesh(new THREE.BoxGeometry(20, 0.04, 1.6), mat(0xb59a6d, { roughness: 1 }));
+    roadH.position.set(2, 0.025, 1.2);
+    roomGroup.add(roadH);
+
+    // rumah padat (2 baris)
+    const bodyColors = [0xf2e7d5, 0xefe0c8, 0xf5ecd8, 0xe9dcc3, 0xf0e4cf, 0xf7f0e2];
+    const roofColors = [0x7a4f2b, 0x8a5a33, 0x6f4526, 0x7d5230, 0x6b4423, 0x91603a];
+    for (let i = 0; i < 6; i++) {
+      houseLimas(-3.6 + i * 2.4, -2.6, bodyColors[i % 6], roofColors[i % 6], 0.72);
+      houseLimas(-3.6 + i * 2.4, 4.2, bodyColors[(i + 2) % 6], roofColors[(i + 3) % 6], 0.72);
+    }
+
+    // menara air kecil sebagai penanda permukiman
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.13, 3.2, 8), mat(0x8a8f98, { metalness: 0.4 }));
+    pole.position.set(9.8, 1.6, -2.6);
+    roomGroup.add(pole);
+    const tank = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.9, 12), mat(0xd6e5d2, { roughness: 0.6 }));
+    tank.position.set(9.8, 3.35, -2.6);
+    roomGroup.add(tank);
+
+    palmTree(-7.5, 4.6, 0.95);
+    palmTree(9.4, 3.4, 0.8);
+
+    assemblyField(11.4, 0.8);
+    addCast(roomGroup);
+  }
+
+  function switchEnv(envName) {
+    if (!ENV_ANCHORS[envName] || envName === currentEnv) return;
+    resetScene();
+    clearEnvironment();
+    currentEnv = envName;
+    anchors = ENV_ANCHORS[envName];
+
+    if (envName === "desa") buildDesa();
+    else if (envName === "kota") buildKota();
+    else buildRoom();
+
+    // kamera
+    const cam = anchors.cam;
+    camera.position.set(cam.pos[0], cam.pos[1], cam.pos[2]);
+    controls.target.set(cam.target[0], cam.target[1], cam.target[2]);
+    controls.update();
+    resetScene();
+    resize();
+  }
+
+  window.addEventListener("sim:env", function (event) {
+    const name = event.detail && event.detail.env;
+    if (name) switchEnv(name);
+  });
+
   function posterPlane(text, bg, fg) {
     const c = document.createElement("canvas");
     c.width = 512;
@@ -668,8 +877,8 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
       character.userData.moveDelay = index * 0.32;
       character.userData.waypoints = [
         new THREE.Vector3(def.position[0] * 0.25, 0, 3.6),
-        new THREE.Vector3(DOOR_INSIDE.x, 0, DOOR_INSIDE.z + (index % 2) * 0.25),
-        new THREE.Vector3(DOOR_OUTSIDE.x, 0, DOOR_OUTSIDE.z + (index % 3) * 0.3),
+        new THREE.Vector3(anchors.doorIn.x, 0, anchors.doorIn.z + (index % 2) * 0.25),
+        new THREE.Vector3(anchors.doorOut.x, 0, anchors.doorOut.z + (index % 3) * 0.3),
         holdingPoint(index)
       ];
       character.userData.target = character.userData.waypoints.shift();
@@ -679,18 +888,18 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
   function holdingPoint(index) {
     var angle = (index / 5) * Math.PI * 2 - Math.PI / 2;
     return new THREE.Vector3(
-      ASSEMBLY.x + Math.cos(angle) * 1.9,
+      anchors.assembly.x + Math.cos(angle) * 1.9,
       0,
-      ASSEMBLY.z + Math.sin(angle) * 1.9
+      anchors.assembly.z + Math.sin(angle) * 1.9
     );
   }
 
   function assemblyPoint(index) {
     var angle = (index / 5) * Math.PI * 2 - Math.PI / 2;
     return new THREE.Vector3(
-      ASSEMBLY.x + Math.cos(angle) * ASSEMBLY.radius,
+      anchors.assembly.x + Math.cos(angle) * (anchors.assembly.radius || ASSEMBLY.radius),
       0,
-      ASSEMBLY.z + Math.sin(angle) * ASSEMBLY.radius
+      anchors.assembly.z + Math.sin(angle) * (anchors.assembly.radius || ASSEMBLY.radius)
     );
   }
 
@@ -704,7 +913,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
       const isTeacher = character.userData.def.role === "GURU";
       character.userData.waypoints = [];
       character.userData.target = isTeacher
-        ? new THREE.Vector3(ASSEMBLY.x + 1.75, 0, ASSEMBLY.z + 1.35)
+        ? new THREE.Vector3(anchors.assembly.x + 1.75, 0, anchors.assembly.z + 1.35)
         : assemblyPoint(index);
       character.userData.walking = true;
       character.userData.moveDelay = index * 0.12;
@@ -794,7 +1003,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
         } else {
           data.target = null;
           if (state.assembly) {
-            const center = new THREE.Vector3(ASSEMBLY.x, 0, ASSEMBLY.z);
+            const center = new THREE.Vector3(anchors.assembly.x, 0, anchors.assembly.z);
             const dir = new THREE.Vector3().subVectors(center, character.position);
             if (def.role !== "GURU") {
               character.rotation.y = Math.atan2(-dir.x, -dir.z);

@@ -773,6 +773,41 @@ body {
   text-underline-offset: 3px;
 }
 
+/* ---------- Jelajah Gempa: ornamen songket, slot foto, peta ---------- */
+.songket-ornament {
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  background-image: url("../img/batik-sumsel.jpg");
+  background-size: auto 100%;
+  background-position: center;
+  opacity: 0.85;
+}
+
+.photo-slot img {
+  aspect-ratio: 4 / 3;
+  border-radius: 0.75rem;
+  border: 1px solid #cdebd9;
+  box-shadow: 0 18px 40px -26px rgba(6, 78, 59, 0.35);
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 0.75rem;
+  border: 1px solid #a7f3d0;
+  box-shadow: 0 18px 40px -22px rgba(6, 78, 59, 0.45);
+}
+.leaflet-popup-content {
+  margin: 10px 12px;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, sans-serif;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.leaflet-control-attribution {
+  font-size: 9px;
+}
+
 /* ---------- Reduced motion ---------- */
 /* Catatan: pita batik .batik-track sengaja dikecualikan karena
    merupakan fitur gerak yang diminta secara eksplisit. */
