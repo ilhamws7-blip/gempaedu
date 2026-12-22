@@ -39,7 +39,16 @@
       '<div class="border-b border-emerald-100 bg-emerald-50/80 text-emerald-900">' +
         '<div class="mx-auto flex h-9 max-w-7xl items-center justify-between px-4 text-[11px] sm:px-6 lg:px-8">' +
           '<p class="flex items-center gap-2"><span class="inline-block h-1.5 w-1.5 rounded-full bg-amber-400 blink-dot"></span>Media edukasi mitigasi gempa bumi · Fisika Kebencanaan</p>' +
-          '<div class="hidden items-center gap-5 sm:flex">' +
+          '<div class="flex items-center gap-1.5">' +
+            '<div class="relative" id="theme-root">' +
+              '<button type="button" id="theme-toggle" aria-haspopup="true" aria-expanded="false" class="flex items-center gap-1.5 rounded-lg px-2 py-1 font-semibold transition hover:bg-emerald-100/70"><i data-lucide="palette" class="h-3.5 w-3.5"></i><span class="hidden sm:inline">Tema</span><i data-lucide="chevron-down" class="h-3 w-3"></i></button>' +
+              '<div id="theme-menu" class="hidden absolute right-0 top-full mt-1.5 w-48 rounded-xl border border-slate-200/80 bg-white p-1.5 shadow-xl z-[70]">' +
+                '<p class="px-2.5 py-1.5 text-[9.5px] font-extrabold uppercase tracking-wider text-slate-500">Pilih tema</p>' +
+                '<button type="button" data-theme-opt="forest" class="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[12px] font-semibold text-slate-700 transition hover:bg-emerald-50"><i data-lucide="leaf" class="h-4 w-4 text-emerald-600"></i>Forest Focus<i data-lucide="check" class="theme-check ml-auto h-3.5 w-3.5 text-emerald-600 opacity-0"></i></button>' +
+                '<button type="button" data-theme-opt="midnight" class="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[12px] font-semibold text-slate-700 transition hover:bg-emerald-50"><i data-lucide="moon" class="h-4 w-4 text-blue-700"></i>Midnight Study<i data-lucide="check" class="theme-check ml-auto h-3.5 w-3.5 text-emerald-600 opacity-0"></i></button>' +
+                '<button type="button" data-theme-opt="paper" class="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[12px] font-semibold text-slate-700 transition hover:bg-emerald-50"><i data-lucide="sun" class="h-4 w-4 text-blue-700"></i>Paper Light<i data-lucide="check" class="theme-check ml-auto h-3.5 w-3.5 text-emerald-600 opacity-0"></i></button>' +
+              "</div>" +
+            "</div>" +
             '<a href="simulasi.html" class="flex items-center gap-1.5 hover:text-emerald-950 transition"><i data-lucide="play-circle" class="h-3.5 w-3.5"></i>Kelas Virtual</a>' +
             '<a href="login.html" class="flex items-center gap-1.5 hover:text-emerald-950 transition"><i data-lucide="lock" class="h-3.5 w-3.5"></i>Admin</a>' +
           "</div>" +
