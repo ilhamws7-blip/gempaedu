@@ -104,12 +104,6 @@
                 '<span class="leading-tight"><span class="block font-display text-base font-bold text-navy-900">Ilham Wijaya S.</span><span class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-teal-600">Fisika Kebencanaan</span></span>' +
               "</a>" +
               '<p class="mt-5 max-w-sm text-sm leading-relaxed text-slate-600">Media edukasi interaktif tentang fisika gempa bumi dan mitigasi bencana untuk mahasiswa, sekolah, dan masyarakat umum.</p>' +
-              '<div class="mt-6 flex gap-2">' +
-                '<a href="#" aria-label="Google Scholar" class="flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-200 bg-white text-emerald-700 transition hover:border-amber-400/60 hover:text-amber-600"><i data-lucide="graduation-cap" class="h-4 w-4"></i></a>' +
-                '<a href="#" aria-label="ResearchGate" class="flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-200 bg-white text-emerald-700 transition hover:border-amber-400/60 hover:text-amber-600"><i data-lucide="flask-conical" class="h-4 w-4"></i></a>' +
-                '<a href="#" aria-label="LinkedIn" class="flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-200 bg-white text-emerald-700 transition hover:border-amber-400/60 hover:text-amber-600"><i data-lucide="linkedin" class="h-4 w-4"></i></a>' +
-                '<a href="#" aria-label="YouTube" class="flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-200 bg-white text-emerald-700 transition hover:border-amber-400/60 hover:text-amber-600"><i data-lucide="youtube" class="h-4 w-4"></i></a>' +
-              "</div>" +
             "</div>" +
             '<div>' +
               '<h3 class="font-display text-sm font-bold text-navy-900">Navigasi</h3>' +
@@ -203,6 +197,38 @@
     nodes.forEach(function (node) { observer.observe(node); });
   }
 
+  var CONTACT_EMAIL = "ilhmwjy13@gmail.com";
+  var FORMSUBMIT_URL = "https://formsubmit.co/ajax/" + CONTACT_EMAIL;
+
+  function sendContactEmail(payload) {
+    var controller = new AbortController();
+    var timeoutId = window.setTimeout(function () { controller.abort(); }, 15000);
+    return fetch(FORMSUBMIT_URL, {
+      method: "POST",
+      signal: controller.signal,
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        nama: payload.name,
+        _replyto: payload.email,
+        email: payload.email,
+        topik: payload.subject,
+        pesan: payload.message,
+        _subject: "GempaEdu — Pesan baru dari " + payload.name,
+        _template: "table",
+        _captcha: "false"
+      })
+    }).then(function (res) {
+      window.clearTimeout(timeoutId);
+      return res.json().then(function (data) {
+        return { ok: res.ok && String(data.success) === "true", info: data.message || "" };
+      });
+    }).catch(function (err) {
+      window.clearTimeout(timeoutId);
+      var info = err && err.name === "AbortError" ? "waktu tunggu habis (layanan terblokir di jaringan ini)" : ((err && err.message) || "jaringan bermasalah");
+      return { ok: false, info: info };
+    });
+  }
+
   function initContactForm() {
     document.querySelectorAll("[data-contact-form]").forEach(function (form) {
       form.addEventListener("submit", function (event) {
@@ -222,21 +248,31 @@
           message: message.value.trim()
         };
 
-        // Saat Supabase aktif, pesan tersimpan di tabel contact_messages.
-        if (window.GempaSupabase && window.GempaSupabase.active && window.GempaSupabase.sendContact) {
-          window.GempaSupabase.sendContact(payload).then(function (result) {
-            if (result && result.ok) {
-              showToast("Terima kasih, " + payload.name.split(" ")[0] + "! Pesan sudah tersimpan di database.", "success");
-              form.reset();
-            } else {
-              showToast("Pesan gagal terkirim: " + ((result && result.error) || "coba lagi nanti."), "error");
-            }
-          });
-          return;
+        var submitBtn = form.querySelector('button[type="submit"]');
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '<i data-lucide="loader-circle" class="h-4 w-4 animate-spin"></i>Mengirim…';
+          if (window.lucide) window.lucide.createIcons();
         }
 
-        showToast("Terima kasih, " + payload.name.split(" ")[0] + "! Pesan demo berhasil disimpan. Form ini belum terhubung ke backend.", "success");
-        form.reset();
+        // 1) Kirim ke email pemilik situs via FormSubmit
+        sendContactEmail(payload).then(function (result) {
+          // 2) Simpan juga di Supabase bila aktif (opsional)
+          if (window.GempaSupabase && window.GempaSupabase.active && window.GempaSupabase.sendContact) {
+            window.GempaSupabase.sendContact(payload);
+          }
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i data-lucide="send" class="h-4 w-4"></i>Kirim pesan';
+            if (window.lucide) window.lucide.createIcons();
+          }
+          if (result.ok) {
+            showToast("Terima kasih, " + payload.name.split(" ")[0] + "! Pesan sudah terkirim ke email " + CONTACT_EMAIL + ".", "success");
+            form.reset();
+          } else {
+            showToast("Pesan gagal terkirim (" + result.info + "). Coba lagi atau kirim langsung ke " + CONTACT_EMAIL + ".", "error");
+          }
+        });
       });
     });
   }
