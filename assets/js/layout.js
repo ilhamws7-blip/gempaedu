@@ -62,7 +62,7 @@
           '<img src="assets/img/batik-sumsel.jpg" class="batik-tile" alt="" />' +
         "</div>" +
       "</div>" +
-      '<nav class="site-nav border-b border-slate-200/70 bg-white/70 backdrop-blur-2xl saturate-150">' +
+      '<nav class="site-nav sticky top-0 z-50 border-b border-slate-200/70 bg-white/70 backdrop-blur-2xl saturate-150">' +
         '<div class="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">' +
           '<a href="index.html" class="group flex items-center gap-3">' +
             '<img src="assets/img/logo.svg" alt="Logo GempaEdu" class="h-10 w-10 rounded-xl shadow-lg shadow-blue-900/20 transition group-hover:scale-105" />' +
