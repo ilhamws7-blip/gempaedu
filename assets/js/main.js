@@ -61,6 +61,15 @@
     initDemoActions();
     if (window.lucide) window.lucide.createIcons();
 
+    // Linimasa gempa: tombol geser kiri/kanan
+    var linimasa = document.getElementById("linimasa-track");
+    if (linimasa) {
+      var prev = document.getElementById("linimasa-prev");
+      var next = document.getElementById("linimasa-next");
+      if (prev) prev.addEventListener("click", function () { linimasa.scrollBy({ left: -304, behavior: "smooth" }); });
+      if (next) next.addEventListener("click", function () { linimasa.scrollBy({ left: 304, behavior: "smooth" }); });
+    }
+
     // Render ulang materi unggulan saat data segar datang dari Supabase.
     document.addEventListener("gempa:sync", function (event) {
       if (event.detail && event.detail.section === "materials") renderFeatured();

@@ -823,6 +823,23 @@ body {
   height: 38px;
 }
 
+/* ---------- Linimasa gempa besar ---------- */
+.linimasa-card {
+  scroll-snap-align: start;
+}
+
+#linimasa-track::-webkit-scrollbar {
+  height: 8px;
+}
+#linimasa-track::-webkit-scrollbar-track {
+  background: #dcf5e7;
+  border-radius: 999px;
+}
+#linimasa-track::-webkit-scrollbar-thumb {
+  background: #8fd8b1;
+  border-radius: 999px;
+}
+
 /* ---------- Reduced motion ---------- */
 /* Catatan: pita batik .batik-track sengaja dikecualikan karena
    merupakan fitur gerak yang diminta secara eksplisit. */

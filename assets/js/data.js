@@ -44,9 +44,10 @@ window.GEMPA_DATA = {
   ],
 
   education: [
-    { year: "2016 — 2020", title: "S3 Fisika Kebencanaan", place: "Institut Teknologi (program doktor)", desc: "Disertasi tentang karakterisasi amplifikasi gelombang seismik pada cekungan sedimen." },
-    { year: "2013 — 2015", title: "S2 Fisika Bumi", place: "Institut Teknologi", desc: "Fokus pada pemodelan sumber gempa dan inversi waveform." },
-    { year: "2009 — 2013", title: "S1 Pendidikan Fisika", place: "Universitas Negeri", desc: "Skripsi tentang pengembangan media pembelajaran getaran dan gelombang." }
+    { year: "2011 — 2017", title: "SD Negeri 2 Tugumulyo", place: "Belitang Madang Raya, OKU Timur", desc: "Pendidikan dasar." },
+    { year: "2017 — 2020", title: "SMP Negeri 3 Belitang Madang Raya", place: "OKU Timur, Sumatera Selatan", desc: "Pendidikan menengah pertama." },
+    { year: "2020 — 2023", title: "SMK Muhammadiyah Belitang", place: "OKU Timur, Sumatera Selatan", desc: "Pendidikan menengah kejuruan." },
+    { year: "2024 — Sekarang", title: "S1 Pendidikan Fisika", place: "Universitas Nurul Huda", desc: "Fokus pada fisika kebencanaan, seismologi, dan media pembelajaran interaktif." }
   ],
 
   publications: [

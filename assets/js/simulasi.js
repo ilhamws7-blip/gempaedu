@@ -16,6 +16,7 @@
     choicePending: false,
     finished: false,
     sceneReady: false,
+    waitSpeech: false,
     tocTimer: null
   };
 
@@ -47,21 +48,80 @@
     return null;
   }
 
+  /* Suara berbeda per karakter: gender + profil pitch/rate masing-masing orang */
+  var GENDER = { guru: "L", budi: "L", siti: "P", rian: "L", maya: "P", doni: "L" };
+  var VOICE_PROFILES = {
+    guru: { pitch: 0.85, rate: 0.96 },
+    budi: { pitch: 0.7, rate: 1.06 },
+    siti: { pitch: 1.35, rate: 1.12 },
+    rian: { pitch: 1.0, rate: 1.1 },
+    maya: { pitch: 1.55, rate: 1.05 },
+    doni: { pitch: 0.6, rate: 0.92 }
+  };
+  var speechToken = 0;
+
+  function classifyVoices() {
+    var male = null;
+    var female = null;
+    if (!voice.supported) return { male: male, female: female };
+    var voices = window.speechSynthesis.getVoices() || [];
+    for (var i = 0; i < voices.length; i++) {
+      var v = voices[i];
+      var lang = (v.lang || "").toLowerCase();
+      var name = (v.name || "").toLowerCase();
+      if (lang.indexOf("id") !== 0 && lang.indexOf("in") !== 0) continue;
+      if (/female|wanita|gadis|damayanti|google/.test(name)) {
+        if (!female) female = v;
+      } else if (/male|ardi|pria/.test(name)) {
+        if (!male) male = v;
+      }
+    }
+    return { male: male, female: female };
+  }
+
+  function speechBusy() {
+    return voice.supported && (window.speechSynthesis.speaking || window.speechSynthesis.pending);
+  }
+
   function stopSpeaking() {
     if (!voice.supported) return;
+    speechToken += 1; // batalkan rantai onend lama
     try { window.speechSynthesis.cancel(); } catch (err) { /* noop */ }
   }
 
-  function speakStep(text) {
-    if (!voice.supported || !voice.enabled || !text) return;
+  function speakStep(text, char, onEnd) {
+    if (!voice.supported || !voice.enabled || !text) {
+      if (onEnd) onEnd();
+      return;
+    }
     stopSpeaking();
+    var token = ++speechToken;
     var utterance = new window.SpeechSynthesisUtterance(String(text));
     utterance.lang = "id-ID";
-    utterance.rate = 1.02;
-    utterance.pitch = 1;
-    var picked = pickIndonesianVoice();
-    if (picked) utterance.voice = picked;
+    var id = char && char.id ? char.id : "";
+    var gender = GENDER[id] || (char && char.role === "GURU" ? "L" : "L");
+    var profile = VOICE_PROFILES[id] || { pitch: 1, rate: 1 };
+    var pool = classifyVoices();
+    var chosen = gender === "P" ? (pool.female || pool.male) : (pool.male || pool.female);
+    if (chosen) utterance.voice = chosen;
+    utterance.pitch = profile.pitch;
+    utterance.rate = profile.rate;
+    utterance.onend = function () {
+      if (token === speechToken && onEnd) onEnd();
+    };
+    utterance.onerror = function () {
+      if (token === speechToken && onEnd) onEnd();
+    };
     window.speechSynthesis.speak(utterance);
+  }
+
+  /* Jangan ganti teks selama suara belum selesai — antre hingga onend */
+  function requestAdvance() {
+    if (voice.enabled && speechBusy()) {
+      state.waitSpeech = true;
+      return;
+    }
+    nextStep();
   }
 
   function updateVoiceButton() {
@@ -83,8 +143,12 @@
     }
     voice.enabled = !voice.enabled;
     setVoicePref(voice.enabled);
+    state.waitSpeech = false;
     if (!voice.enabled) stopSpeaking();
-    else speakStep(getStep() ? getStep().text : "");
+    else {
+      var step = getStep();
+      speakStep(step ? step.text : "", step ? getCharacter(step.characterId) : null);
+    }
     updateVoiceButton();
   }
 
@@ -236,8 +300,13 @@
     els.dialogueText.textContent = step.text;
     els.dialogueText.classList.add("dialogue-text");
 
-    // narasi suara mengikuti teks percakapan
-    speakStep(step.text);
+    // narasi suara mengikuti teks percakapan; tunggu selesai sebelum ganti langkah
+    speakStep(step.text, char, function () {
+      if (state.waitSpeech) {
+        state.waitSpeech = false;
+        nextStep();
+      }
+    });
 
     // header progress
     els.stepCounter.textContent = "Langkah " + (state.index + 1) + " / " + steps.length;
@@ -389,12 +458,13 @@
     if (!state.auto || state.finished) return;
     if (state.choicePending && !state.answered) return;
     state.timer = window.setTimeout(function () {
-      if (state.auto) nextStep();
+      if (state.auto) requestAdvance();
     }, typeof delay === "number" ? delay : AUTO_DELAY);
   }
 
   function nextStep() {
     clearAuto();
+    state.waitSpeech = false;
     if (state.choicePending && !state.answered) return;
     if (state.index >= steps.length - 1) {
       restart();
@@ -411,6 +481,7 @@
     state.choicePending = false;
     state.finished = false;
     state.auto = false;
+    state.waitSpeech = false;
     updateAutoButton();
     dispatch("RESET", null);
     setShaking(false);
@@ -504,7 +575,7 @@
     renderRoster();
     renderStep();
 
-    els.nextBtn.addEventListener("click", nextStep);
+    els.nextBtn.addEventListener("click", requestAdvance);
     document.getElementById("restart-btn").addEventListener("click", restart);
     els.autoBtn.addEventListener("click", toggleAuto);
 
@@ -577,7 +648,7 @@
       if (tag === "input" || tag === "textarea" || tag === "select") return;
       if (event.key === "ArrowRight") {
         event.preventDefault();
-        nextStep();
+        requestAdvance();
       } else if (event.key.toLowerCase() === "r" && !event.ctrlKey && !event.metaKey) {
         restart();
       }
