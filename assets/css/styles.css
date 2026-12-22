@@ -808,6 +808,21 @@ body {
   font-size: 9px;
 }
 
+/* ---------- Pita songket tipis di atas semua halaman ---------- */
+.batik-topbar {
+  height: 38px;
+  overflow: hidden;
+  contain: inline-size;
+  border-bottom: 1px solid rgba(6, 78, 59, 0.12);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+
+.batik-track-sm .batik-tile {
+  width: 136px;
+  height: 38px;
+}
+
 /* ---------- Reduced motion ---------- */
 /* Catatan: pita batik .batik-track sengaja dikecualikan karena
    merupakan fitur gerak yang diminta secara eksplisit. */

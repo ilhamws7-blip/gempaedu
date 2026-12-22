@@ -45,6 +45,23 @@
           "</div>" +
         "</div>" +
       "</div>" +
+      /* Pita songket Sumatera Selatan — tipis, berjalan, di paling atas halaman */
+      '<div class="batik-topbar" aria-hidden="true">' +
+        '<div class="batik-track batik-track-sm">' +
+          '<img src="assets/img/batik-sumsel.jpg" class="batik-tile" alt="" />' +
+          '<img src="assets/img/batik-sumsel.jpg" class="batik-tile" alt="" />' +
+          '<img src="assets/img/batik-sumsel.jpg" class="batik-tile" alt="" />' +
+          '<img src="assets/img/batik-sumsel.jpg" class="batik-tile" alt="" />' +
+          '<img src="assets/img/batik-sumsel.jpg" class="batik-tile" alt="" />' +
+          '<img src="assets/img/batik-sumsel.jpg" class="batik-tile" alt="" />' +
+          '<img src="assets/img/batik-sumsel.jpg" class="batik-tile" alt="" />' +
+          '<img src="assets/img/batik-sumsel.jpg" class="batik-tile" alt="" />' +
+          '<img src="assets/img/batik-sumsel.jpg" class="batik-tile" alt="" />' +
+          '<img src="assets/img/batik-sumsel.jpg" class="batik-tile" alt="" />' +
+          '<img src="assets/img/batik-sumsel.jpg" class="batik-tile" alt="" />' +
+          '<img src="assets/img/batik-sumsel.jpg" class="batik-tile" alt="" />' +
+        "</div>" +
+      "</div>" +
       '<nav class="site-nav border-b border-slate-200/70 bg-white/85 backdrop-blur-xl">' +
         '<div class="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">' +
           '<a href="index.html" class="group flex items-center gap-3">' +
