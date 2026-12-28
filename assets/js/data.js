@@ -35,12 +35,12 @@ window.GEMPA_DATA = {
   ],
 
   expertise: [
-    { icon: "activity", title: "Fisika Kebencanaan", desc: "Kajian fisik proses gempa, amplifikasi gelombang, dan risiko bencana.", tone: "blue" },
-    { icon: "waves", title: "Seismologi Dasar", desc: "Analisis gelombang seismik, sumber gempa, dan struktur bumi.", tone: "sky" },
-    { icon: "audio-waveform", title: "Getaran & Gelombang", desc: "Pemodelan osilasi, resonansi bangunan, dan respons dinamik.", tone: "violet" },
-    { icon: "shield-check", title: "Edukasi Mitigasi", desc: "Perancangan modul dan simulasi kesiapsiagaan berbasis sekolah.", tone: "emerald" },
-    { icon: "cpu", title: "Komputasi Geofisika", desc: "Pengolahan sinyal seismik dan pemodelan numerik sederhana.", tone: "amber" },
-    { icon: "presentation", title: "Media Pembelajaran", desc: "Visualisasi 3D, laboratorium virtual, dan kelas interaktif.", tone: "rose" }
+    { icon: "activity", title: "Fisika Kebencanaan", desc: "Kajian fisik proses gempa, amplifikasi gelombang, dan risiko bencana.", tone: "blue", href: "materi.html#mengenal-gempa-bumi" },
+    { icon: "waves", title: "Seismologi Dasar", desc: "Analisis gelombang seismik, sumber gempa, dan struktur bumi.", tone: "sky", href: "materi.html#seismograf-magnitudo-intensitas" },
+    { icon: "audio-waveform", title: "Getaran & Gelombang", desc: "Pemodelan osilasi, resonansi bangunan, dan respons dinamik.", tone: "violet", href: "materi.html#gelombang-seismik" },
+    { icon: "shield-check", title: "Edukasi Mitigasi", desc: "Perancangan modul dan simulasi kesiapsiagaan berbasis sekolah.", tone: "emerald", href: "materi.html#mitigasi-pra-bencana" },
+    { icon: "cpu", title: "Komputasi Geofisika", desc: "Pengolahan sinyal seismik dan pemodelan numerik sederhana.", tone: "amber", href: "jelajah.html#lab" },
+    { icon: "presentation", title: "Media Pembelajaran", desc: "Visualisasi 3D, laboratorium virtual, dan kelas interaktif.", tone: "rose", href: "simulasi.html" }
   ],
 
   education: [

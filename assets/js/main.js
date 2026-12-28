@@ -11,14 +11,14 @@
     mount.innerHTML = window.GEMPA_DATA.expertise.map(function (item) {
       var t = window.GempaUI.tone(item.tone);
       return (
-        '<article class="reveal group rounded-2xl border border-slate-200/80 bg-white p-6 transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-soft">' +
+        '<a href="' + item.href + '" class="reveal group block rounded-2xl border border-slate-200/80 bg-white p-6 transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-soft">' +
           '<div class="flex items-start justify-between">' +
             '<span class="flex h-11 w-11 items-center justify-center rounded-xl ' + t.icon + '"><i data-lucide="' + item.icon + '" class="h-5 w-5"></i></span>' +
             '<i data-lucide="arrow-up-right" class="h-4 w-4 text-slate-300 transition group-hover:text-blue-600"></i>' +
           "</div>" +
           '<h3 class="mt-4 font-display text-[15px] font-bold text-navy-900">' + item.title + "</h3>" +
           '<p class="mt-1.5 text-[12.5px] leading-relaxed text-slate-500">' + item.desc + "</p>" +
-        "</article>"
+        "</a>"
       );
     }).join("");
   }
