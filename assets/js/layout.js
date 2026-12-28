@@ -5,30 +5,58 @@
   "use strict";
 
   var LINKS = [
-    { page: "home", label: "Beranda", href: "index.html" },
-    { page: "materi", label: "Materi", href: "materi.html" },
-    { page: "jelajah", label: "Jelajah Gempa", href: "jelajah.html" },
-    { page: "simulasi", label: "Simulasi 3D", href: "simulasi.html" },
-    { page: "publikasi", label: "Tontonan", href: "index.html#publikasi" },
-    { page: "kontak", label: "Kontak", href: "index.html#kontak" }
+    { page: "home", label: "Beranda", href: "index.html", icon: "home" },
+    { page: "materi", label: "Materi", href: "materi.html", icon: "book-open" },
+    { page: "jelajah", label: "Jelajah Gempa", href: "jelajah.html", icon: "map" },
+    { page: "simulasi", label: "Simulasi 3D", href: "simulasi.html", icon: "box" },
+    { page: "publikasi", label: "Tontonan", href: "index.html#publikasi", icon: "clapperboard" },
+    { page: "kontak", label: "Kontak", href: "index.html#kontak", icon: "mail" }
   ];
 
+  function currentNavPage() {
+    var page = document.body.getAttribute("data-page") || "";
+    if (page === "home") {
+      var hash = window.location.hash;
+      if (hash === "#publikasi") return "publikasi";
+      if (hash === "#kontak") return "kontak";
+    }
+    return page;
+  }
+
+  function syncActiveNav(page) {
+    document.querySelectorAll(".site-nav [data-nav]").forEach(function (link) {
+      var active = link.getAttribute("data-nav") === page;
+      link.classList.toggle("is-active", active);
+      if (active) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
   function navItems() {
+    var activePage = currentNavPage();
     return LINKS.map(function (item) {
-      var active = document.body.getAttribute("data-page") === item.page;
-      return '<a href="' + item.href + '" class="nav-link ' + (active ? "is-active" : "") + '">' + item.label + "</a>";
+      var active = activePage === item.page;
+      return (
+        '<a href="' + item.href + '" data-nav="' + item.page + '" class="nav-link ' + (active ? "is-active" : "") + '"' + (active ? ' aria-current="page"' : "") + ">" +
+          '<i data-lucide="' + item.icon + '" class="nav-link-icon h-4 w-4"></i>' +
+          "<span>" + item.label + "</span>" +
+        "</a>"
+      );
     }).join("");
   }
 
   function mobileItems() {
+    var activePage = currentNavPage();
     return LINKS.map(function (item) {
-      var active = document.body.getAttribute("data-page") === item.page;
+      var active = activePage === item.page;
       return (
-        '<a href="' + item.href + '" class="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold ' +
-        (active ? "bg-blue-50 text-blue-800" : "text-slate-600 hover:bg-slate-50") +
-        '">' +
-        item.label +
-        '<i data-lucide="chevron-right" class="h-4 w-4 opacity-50"></i></a>'
+        '<a href="' + item.href + '" data-nav="' + item.page + '" class="mobile-nav-link flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-semibold ' + (active ? "is-active" : "") + '"' + (active ? ' aria-current="page"' : "") + ">" +
+          '<span class="flex items-center gap-3">' +
+            '<span class="mobile-nav-icon flex h-8 w-8 items-center justify-center rounded-xl"><i data-lucide="' + item.icon + '" class="h-4 w-4"></i></span>' +
+            item.label +
+          "</span>" +
+          '<i data-lucide="chevron-right" class="h-4 w-4 opacity-40"></i>' +
+        "</a>"
       );
     }).join("");
   }
@@ -66,21 +94,21 @@
   function headerTemplate() {
     return (
       '<a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-blue-800">Lewati ke konten</a>' +
-      '<div class="border-b border-emerald-100 bg-emerald-50/80 text-emerald-900">' +
-        '<div class="mx-auto flex h-9 max-w-7xl items-center justify-between px-4 text-[11px] sm:px-6 lg:px-8">' +
-          '<p class="flex items-center gap-2"><span class="inline-block h-1.5 w-1.5 rounded-full bg-amber-400 blink-dot"></span>Media edukasi mitigasi gempa bumi · Fisika Kebencanaan</p>' +
-          '<div class="flex items-center gap-1.5">' +
+      '<div class="site-topbar border-b">' +
+        '<div class="mx-auto flex h-9 max-w-7xl items-center justify-between gap-3 px-4 text-[11px] sm:px-6 lg:px-8">' +
+          '<p class="flex min-w-0 items-center gap-2"><span class="inline-block h-1.5 w-1.5 flex-none rounded-full bg-amber-400 blink-dot"></span><span class="truncate">Media edukasi mitigasi gempa bumi · Fisika Kebencanaan</span></p>' +
+          '<div class="flex flex-none items-center gap-1.5">' +
             '<div class="relative" id="theme-root">' +
-              '<button type="button" id="theme-toggle" aria-haspopup="true" aria-expanded="false" class="flex items-center gap-1.5 rounded-lg px-2 py-1 font-semibold transition hover:bg-emerald-100/70"><i data-lucide="palette" class="h-3.5 w-3.5"></i><span class="hidden sm:inline">Tema</span><i data-lucide="chevron-down" class="h-3 w-3"></i></button>' +
+              '<button type="button" id="theme-toggle" aria-haspopup="true" aria-expanded="false" class="site-topbar-btn flex items-center gap-1.5 rounded-lg px-2 py-1 font-semibold transition"><i data-lucide="palette" class="h-3.5 w-3.5"></i><span class="hidden sm:inline">Tema</span><i data-lucide="chevron-down" class="h-3 w-3"></i></button>' +
               '<div id="theme-menu" class="hidden absolute right-0 top-full mt-1.5 w-48 rounded-xl border border-slate-200/80 bg-white p-1.5 shadow-xl z-[70]">' +
                 '<p class="px-2.5 py-1.5 text-[9.5px] font-extrabold uppercase tracking-wider text-slate-500">Pilih tema</p>' +
-                '<button type="button" data-theme-opt="forest" class="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[12px] font-semibold text-slate-700 transition hover:bg-emerald-50"><i data-lucide="leaf" class="h-4 w-4 text-emerald-600"></i>Forest Focus<i data-lucide="check" class="theme-check ml-auto h-3.5 w-3.5 text-emerald-600 opacity-0"></i></button>' +
-                '<button type="button" data-theme-opt="midnight" class="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[12px] font-semibold text-slate-700 transition hover:bg-emerald-50"><i data-lucide="moon" class="h-4 w-4 text-blue-700"></i>Midnight Study<i data-lucide="check" class="theme-check ml-auto h-3.5 w-3.5 text-emerald-600 opacity-0"></i></button>' +
-                '<button type="button" data-theme-opt="paper" class="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[12px] font-semibold text-slate-700 transition hover:bg-emerald-50"><i data-lucide="sun" class="h-4 w-4 text-blue-700"></i>Paper Light<i data-lucide="check" class="theme-check ml-auto h-3.5 w-3.5 text-emerald-600 opacity-0"></i></button>' +
+                '<button type="button" data-theme-opt="emerald" class="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[12px] font-semibold text-slate-700 transition hover:bg-emerald-50"><i data-lucide="leaf" class="h-4 w-4 text-emerald-600"></i>Emerald Green<i data-lucide="check" class="theme-check ml-auto h-3.5 w-3.5 text-emerald-600 opacity-0"></i></button>' +
+                '<button type="button" data-theme-opt="sage" class="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[12px] font-semibold text-slate-700 transition hover:bg-emerald-50"><i data-lucide="sprout" class="h-4 w-4 text-blue-700"></i>Sage Green<i data-lucide="check" class="theme-check ml-auto h-3.5 w-3.5 text-emerald-600 opacity-0"></i></button>' +
+                '<button type="button" data-theme-opt="deep" class="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[12px] font-semibold text-slate-700 transition hover:bg-emerald-50"><i data-lucide="trees" class="h-4 w-4 text-blue-700"></i>Deep Green<i data-lucide="check" class="theme-check ml-auto h-3.5 w-3.5 text-emerald-600 opacity-0"></i></button>' +
               "</div>" +
             "</div>" +
-            '<a href="simulasi.html" class="flex items-center gap-1.5 hover:text-emerald-950 transition"><i data-lucide="play-circle" class="h-3.5 w-3.5"></i>Kelas Virtual</a>' +
-            '<a href="login.html" class="flex items-center gap-1.5 hover:text-emerald-950 transition"><i data-lucide="lock" class="h-3.5 w-3.5"></i>Admin</a>' +
+            '<a href="simulasi.html" class="hidden items-center gap-1.5 transition sm:flex"><i data-lucide="play-circle" class="h-3.5 w-3.5"></i>Kelas Virtual</a>' +
+            '<a href="login.html" class="flex items-center gap-1.5 transition"><i data-lucide="lock" class="h-3.5 w-3.5"></i>Admin</a>' +
           "</div>" +
         "</div>" +
       "</div>" +
@@ -90,28 +118,28 @@
           batikTiles() +
         "</div>" +
       "</div>" +
-      '<nav class="site-nav sticky top-0 z-50 border-b border-slate-200/70 bg-white/70 backdrop-blur-2xl saturate-150">' +
-        '<div class="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">' +
-          '<a href="index.html" class="group flex items-center gap-3">' +
+      '<nav class="site-nav" aria-label="Navigasi utama">' +
+        '<div class="nav-shell mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-2.5 sm:px-4">' +
+          '<a href="index.html" class="nav-brand group flex items-center gap-2.5 rounded-full py-1 pl-1 pr-2">' +
             '<img src="assets/img/logo.svg" alt="Logo GempaEdu" class="h-10 w-10 rounded-xl shadow-lg shadow-blue-900/20 transition group-hover:scale-105" />' +
             '<span class="leading-tight">' +
               '<span class="block font-display text-[15px] font-bold tracking-tight text-navy-900">Ilham Wijaya S.</span>' +
-              '<span class="block text-[10.5px] font-semibold uppercase tracking-[0.14em] text-blue-700">Fisika Kebencanaan</span>' +
+              '<span class="block text-[9.5px] font-bold uppercase tracking-[0.16em] text-blue-700">Fisika Kebencanaan</span>' +
             "</span>" +
           "</a>" +
-          '<div class="hidden items-center gap-7 lg:flex">' + navItems() + "</div>" +
-          '<div class="flex items-center gap-2">' +
-            '<a href="simulasi.html" class="hidden items-center gap-2 rounded-full bg-gradient-to-r from-[#047857] to-[#059669] px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-blue-900/25 transition hover:-translate-y-0.5 hover:shadow-xl sm:inline-flex">' +
+          '<div class="nav-links hidden items-center gap-0.5 lg:flex">' + navItems() + "</div>" +
+          '<div class="flex items-center gap-1.5 sm:gap-2">' +
+            '<a href="simulasi.html" class="nav-cta hidden items-center gap-2 rounded-full px-4 py-2.5 text-xs font-bold text-white sm:inline-flex">' +
               '<i data-lucide="play" class="h-3.5 w-3.5 fill-current"></i>Mulai Simulasi' +
             "</a>" +
-            '<button type="button" id="menu-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu" class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-700 transition hover:bg-slate-50 lg:hidden">' +
+            '<button type="button" id="menu-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu" class="nav-burger inline-flex h-10 w-10 items-center justify-center rounded-full lg:hidden">' +
               '<i data-lucide="menu" class="h-5 w-5"></i>' +
             "</button>" +
           "</div>" +
         "</div>" +
-        '<div id="mobile-menu" class="hidden border-t border-slate-200/70 bg-white px-4 pb-5 pt-3 lg:hidden">' +
+        '<div id="mobile-menu" class="mobile-menu nav-mobile mx-auto hidden max-w-7xl lg:hidden">' +
           '<div class="space-y-1">' + mobileItems() + "</div>" +
-          '<a href="simulasi.html" class="mt-4 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#047857] to-[#059669] px-4 py-3 text-sm font-bold text-white">' +
+          '<a href="simulasi.html" class="nav-cta mt-3 flex items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm font-bold text-white">' +
             '<i data-lucide="play" class="h-4 w-4 fill-current"></i>Mulai Simulasi 3D' +
           "</a>" +
         "</div>" +
@@ -175,6 +203,7 @@
   }
 
   function initNav() {
+    syncActiveNav(currentNavPage());
     var toggle = document.getElementById("menu-toggle");
     var menu = document.getElementById("mobile-menu");
     if (!toggle || !menu) return;
@@ -182,6 +211,7 @@
     toggle.addEventListener("click", function () {
       var open = menu.classList.toggle("hidden") === false;
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
       toggle.innerHTML = '<i data-lucide="' + (open ? "x" : "menu") + '" class="h-5 w-5"></i>';
       if (window.lucide) window.lucide.createIcons();
     });
@@ -190,9 +220,14 @@
       link.addEventListener("click", function () {
         menu.classList.add("hidden");
         toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Buka menu");
         toggle.innerHTML = '<i data-lucide="menu" class="h-5 w-5"></i>';
         if (window.lucide) window.lucide.createIcons();
       });
+    });
+
+    window.addEventListener("hashchange", function () {
+      syncActiveNav(currentNavPage());
     });
   }
 
@@ -346,6 +381,9 @@
         event.preventDefault();
         target.scrollIntoView({ behavior: "smooth", block: "start" });
         history.replaceState(null, "", id);
+        if (document.body.getAttribute("data-page") === "home") {
+          syncActiveNav(id === "#publikasi" ? "publikasi" : id === "#kontak" ? "kontak" : "home");
+        }
       });
     });
   }

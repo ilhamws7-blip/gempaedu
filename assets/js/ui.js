@@ -111,6 +111,21 @@
     return parts.slice(0, 2).map(function (part) { return part.charAt(0); }).join("").toUpperCase() || "IW";
   }
 
+  /* Pilih warna teks (terang/gelap) yang kontras terhadap warna latar bebas (hex). */
+  function readableText(background) {
+    var h = String(background || "").replace("#", "");
+    if (h.length === 3) h = h.charAt(0) + h.charAt(0) + h.charAt(1) + h.charAt(1) + h.charAt(2) + h.charAt(2);
+    if (h.length !== 6 || /[^0-9a-f]/i.test(h)) return "#ffffff";
+    function lin(c) { return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+    var r = lin(parseInt(h.slice(0, 2), 16) / 255);
+    var g = lin(parseInt(h.slice(2, 4), 16) / 255);
+    var b = lin(parseInt(h.slice(4, 6), 16) / 255);
+    var L = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    var vsWhite = 1.05 / (L + 0.05);
+    var vsDark = (L + 0.05) / (0.026 + 0.05);
+    return vsWhite >= vsDark ? "#ffffff" : "#07130e";
+  }
+
   window.GempaUI = {
     tones: TONES,
     tone: tone,
@@ -118,6 +133,7 @@
     categoryBadge: categoryBadge,
     materialCard: materialCard,
     escapeHtml: escapeHtml,
-    initials: initials
+    initials: initials,
+    readableText: readableText
   };
 })();

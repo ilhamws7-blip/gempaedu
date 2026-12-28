@@ -48,7 +48,7 @@
       }
     };
   </script>
-  <script>try{var t=localStorage.getItem("gempa_theme_v1");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <script>try{var t=localStorage.getItem("gempa_theme_v1"),m={forest:"emerald",midnight:"sage",paper:"deep"};if(m[t]){t=m[t];localStorage.setItem("gempa_theme_v1",t)}if(t!=="emerald"&&t!=="sage"&&t!=="deep")t="emerald";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","emerald")}</script>
   <link rel="stylesheet" href="assets/css/styles.css" />
   <link rel="stylesheet" href="assets/css/themes.css" />
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
@@ -58,16 +58,24 @@
 
   <main id="main-content">
     <!-- ================= HERO ================= -->
-    <section class="relative overflow-hidden bg-gradient-to-b from-emerald-50 via-[#eefaf3] to-[#f3fcf7] noise">
+    <section class="hero-section relative overflow-hidden noise">
       <div class="hero-grid pointer-events-none absolute inset-0"></div>
-      <div class="pointer-events-none absolute -left-32 top-24 h-96 w-96 rounded-full bg-blue-600/20 blur-3xl float-blob"></div>
-      <div class="pointer-events-none absolute -right-24 top-0 h-[30rem] w-[30rem] rounded-full bg-sky-500/10 blur-3xl float-blob float-blob-delay"></div>
-      <div class="pointer-events-none absolute bottom-0 right-1/3 h-64 w-64 rounded-full bg-amber-500/10 blur-3xl float-blob"></div>
+      <div class="hero-blob hero-blob-1 pointer-events-none absolute -left-32 top-16 h-[26rem] w-[26rem] rounded-full blur-3xl float-blob"></div>
+      <div class="hero-blob hero-blob-2 pointer-events-none absolute -right-24 top-0 h-[30rem] w-[30rem] rounded-full blur-3xl float-blob float-blob-delay"></div>
+      <div class="hero-blob hero-blob-3 pointer-events-none absolute bottom-0 right-1/3 h-64 w-64 rounded-full blur-3xl float-blob"></div>
 
-      <div class="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pb-14 pt-10 sm:px-6 lg:grid-cols-[1.06fr_0.94fr] lg:gap-8 lg:px-8 lg:pb-16 lg:pt-12">
+      <!-- garis gelombang seismik halus -->
+      <div class="hero-seismograph pointer-events-none absolute inset-x-0 bottom-[3.2rem] hidden sm:block" aria-hidden="true">
+        <svg viewBox="0 0 1440 160" preserveAspectRatio="none" class="h-28 w-full">
+          <path class="hero-seismic-line" d="M0 92 H160 L176 92 L186 70 L198 118 L210 44 L222 132 L234 64 L246 104 L258 92 H360 L372 92 L382 78 L394 108 L406 58 L418 124 L430 70 L442 100 L452 92 H620 L632 92 L642 72 L654 116 L666 48 L678 128 L690 66 L702 102 L714 92 H900 L912 92 L922 76 L934 110 L946 54 L958 126 L970 68 L982 100 L994 92 H1180 L1192 92 L1202 74 L1214 112 L1226 52 L1238 122 L1250 66 L1262 100 L1274 92 H1440" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path class="hero-seismic-line hero-seismic-line-2" d="M0 118 H280 L292 118 L304 104 L316 132 L328 88 L340 140 L352 100 L364 122 L376 118 H720 L732 118 L744 100 L756 132 L768 84 L780 142 L792 96 L804 122 L816 118 H1160 L1172 118 L1184 104 L1196 130 L1208 90 L1220 138 L1232 102 L1244 120 L1256 118 H1440" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-20 pt-12 sm:px-6 lg:grid-cols-[1.06fr_0.94fr] lg:gap-10 lg:px-8 lg:pb-24 lg:pt-14">
         <!-- Copy -->
-        <div class="reveal">
-          <div class="inline-flex items-center gap-2.5 rounded-full border border-amber-300/60 bg-amber-100/70 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-amber-700">
+        <div class="reveal relative z-10">
+          <div class="hero-eyebrow inline-flex items-center gap-2.5 rounded-full px-3.5 py-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.17em]">
             <span class="relative flex h-2 w-2">
               <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-70"></span>
               <span class="relative inline-flex h-2 w-2 rounded-full bg-amber-400"></span>
@@ -75,69 +83,72 @@
             Mahasiswa Pendidikan Fisika · Fisika Kebencanaan
           </div>
 
-          <h1 class="mt-5 font-display text-[2.6rem] font-bold leading-[1.05] tracking-tight text-navy-900 sm:text-6xl lg:text-[3.9rem]">
+          <h1 class="hero-title mt-6 font-display font-bold text-navy-900">
             Belajar gempa,<br />
             <span class="gradient-text">siap hadapi bencana.</span>
           </h1>
 
-          <p class="mt-5 max-w-xl text-[15px] leading-relaxed text-slate-600">
+          <p class="mt-5 max-w-xl text-[15px] leading-[1.85] text-slate-600">
             Memahami getaran bumi lewat fisika, menyiapkan langkah lewat edukasi. Jelajahi materi gelombang seismik, mitigasi bencana, dan kelas virtual 3D yang interaktif.
           </p>
 
-          <div class="mt-7 flex flex-wrap gap-3">
-            <a href="materi.html" class="magnetic-btn group inline-flex items-center gap-2.5 rounded-full bg-amber-400 px-6 py-3.5 text-sm font-extrabold text-emerald-950 shadow-xl shadow-amber-500/25 transition hover:-translate-y-0.5 hover:bg-amber-300">
-              <i data-lucide="book-open" class="h-4 w-4"></i>
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href="materi.html" class="hero-cta-primary magnetic-btn group inline-flex items-center gap-2.5 rounded-2xl px-5 py-3.5 text-sm font-extrabold sm:px-6">
+              <span class="flex h-7 w-7 items-center justify-center rounded-xl bg-white/15"><i data-lucide="book-open" class="h-4 w-4"></i></span>
               Jelajahi Materi
               <i data-lucide="arrow-right" class="h-4 w-4 transition group-hover:translate-x-1"></i>
             </a>
-            <a href="simulasi.html" class="magnetic-btn group inline-flex items-center gap-2.5 rounded-full border border-emerald-200 bg-white/80 px-6 py-3.5 text-sm font-bold text-navy-900 shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:border-emerald-300 hover:bg-white">
-              <span class="flex h-6 w-6 items-center justify-center rounded-full bg-teal-100">
-                <i data-lucide="play" class="h-3 w-3 fill-teal-600 text-teal-600"></i>
+            <a href="simulasi.html" class="hero-cta-secondary magnetic-btn group inline-flex items-center gap-2.5 rounded-2xl px-5 py-3.5 text-sm font-bold sm:px-6">
+              <span class="hero-cta-play flex h-7 w-7 items-center justify-center rounded-xl">
+                <i data-lucide="play" class="h-3 w-3 fill-current"></i>
               </span>
               Coba Simulasi 3D
             </a>
           </div>
 
           <!-- statistik mini: mengisi ruang dengan informasi nyata -->
-          <div class="mt-8 grid max-w-xl grid-cols-2 gap-2.5 sm:grid-cols-4">
-            <a href="materi.html" class="glass-light block rounded-xl px-3.5 py-3 text-center shadow-sm">
+          <div class="mt-9 grid max-w-xl grid-cols-2 gap-2.5 sm:grid-cols-4">
+            <a href="materi.html" class="hero-stat glass-light block rounded-2xl px-3.5 py-3 text-center shadow-sm">
               <p class="font-display text-xl font-extrabold text-navy-900">8</p>
               <p class="mt-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-500">Modul materi</p>
             </a>
-            <a href="simulasi.html" class="glass-light block rounded-xl px-3.5 py-3 text-center shadow-sm">
+            <a href="simulasi.html" class="hero-stat glass-light block rounded-2xl px-3.5 py-3 text-center shadow-sm">
               <p class="font-display text-xl font-extrabold text-navy-900">26</p>
               <p class="mt-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-500">Langkah dialog</p>
             </a>
-            <a href="simulasi.html" class="glass-light block rounded-xl px-3.5 py-3 text-center shadow-sm">
+            <a href="simulasi.html" class="hero-stat glass-light block rounded-2xl px-3.5 py-3 text-center shadow-sm">
               <p class="font-display text-xl font-extrabold text-navy-900">3</p>
               <p class="mt-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-500">Lingkungan 3D</p>
             </a>
-            <a href="#publikasi" class="glass-light block rounded-xl px-3.5 py-3 text-center shadow-sm">
+            <a href="#publikasi" class="hero-stat glass-light block rounded-2xl px-3.5 py-3 text-center shadow-sm">
               <p class="font-display text-xl font-extrabold text-navy-900">8</p>
               <p class="mt-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-500">Video edukasi</p>
             </a>
           </div>
 
-          <p class="mt-5 flex items-center gap-2 text-[11.5px] text-slate-500">
+          <p class="mt-6 flex items-center gap-2 text-[11.5px] text-slate-500">
             <i data-lucide="check-circle-2" class="h-3.5 w-3.5 text-emerald-500"></i>
             Berbasis browser · tanpa instalasi · dapat diakses di ponsel
           </p>
-
-          </div>
+        </div>
 
         <!-- Portrait -->
-        <div class="reveal relative mx-auto w-full max-w-[430px] lg:max-w-[460px]">
-          <div class="absolute inset-x-8 top-10 bottom-10 rounded-[3rem] bg-gradient-to-b from-sky-400/30 via-blue-600/10 to-transparent blur-2xl"></div>
-          <div class="absolute -inset-4 rounded-[3rem] border border-emerald-100/80"></div>
-          <div class="absolute -inset-10 rounded-full border border-dashed border-emerald-200/70 float-slower"></div>
+        <div class="reveal relative mx-auto w-full max-w-[420px] lg:max-w-[440px]">
+          <div class="hero-epicenter pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="hero-photo-halo pointer-events-none absolute inset-4 rounded-[3rem] blur-3xl"></div>
 
-          <div class="relative overflow-hidden rounded-[2.25rem] border border-emerald-200/70 bg-white p-2 shadow-2xl shadow-emerald-900/15 backdrop-blur">
-            <img src="assets/img/profil-ilham.png" alt="Foto Ilham Wijaya Sugiono, mahasiswa Pendidikan Fisika" class="w-full rounded-[1.8rem] object-cover" />
-            <div class="pointer-events-none absolute inset-2 rounded-[1.8rem] ring-1 ring-inset ring-emerald-100"></div>
+          <div class="hero-photo-frame relative">
+            <div class="hero-photo-inner">
+              <img src="assets/img/profil-ilham.png" alt="Foto Ilham Wijaya Sugiono, mahasiswa Pendidikan Fisika" class="w-full rounded-[1.7rem] object-cover" />
+            </div>
+            <span class="hero-photo-corner pointer-events-none absolute -right-3 -top-3 hidden h-16 w-16 rounded-tr-[1.9rem] border-r-2 border-t-2 sm:block" aria-hidden="true"></span>
+            <span class="hero-photo-corner hero-photo-corner-bl pointer-events-none absolute -bottom-3 -left-3 hidden h-16 w-16 rounded-bl-[1.9rem] border-b-2 border-l-2 sm:block" aria-hidden="true"></span>
           </div>
 
           <!-- floating: signal -->
-          <a href="jelajah.html" class="absolute -left-4 top-14 hidden w-[180px] rounded-2xl border border-emerald-300/40 bg-[#064e3b]/90 p-3.5 shadow-xl backdrop-blur sm:block float-slow">
+          <a href="jelajah.html" class="hero-float absolute -left-4 top-14 hidden w-[180px] rounded-2xl border border-emerald-300/40 bg-[#064e3b]/90 p-3.5 shadow-xl backdrop-blur sm:block float-slow">
             <div class="flex items-center justify-between text-[9px] font-bold uppercase tracking-widest text-emerald-100/70">
               <span>Seismogram</span>
               <span class="flex items-center gap-1 text-emerald-400"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400 blink-dot"></span>Live</span>
@@ -149,7 +160,7 @@
           </a>
 
           <!-- floating: DCH -->
-          <a href="materi.html#drop-cover-hold-on" class="absolute -right-2 top-1/3 hidden items-center gap-2.5 rounded-2xl border border-amber-300/20 bg-amber-400/95 px-3.5 py-2.5 shadow-xl shadow-amber-900/30 sm:flex float-slower">
+          <a href="materi.html#drop-cover-hold-on" class="hero-float absolute -right-2 top-1/3 hidden items-center gap-2.5 rounded-2xl border border-amber-300/20 bg-amber-400/95 px-3.5 py-2.5 shadow-xl shadow-amber-900/30 sm:flex float-slower">
             <i data-lucide="shield-check" class="h-4 w-4 text-emerald-950"></i>
             <div class="leading-tight">
               <p class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-950/70">Ingat selalu</p>
@@ -158,7 +169,7 @@
           </a>
 
           <!-- floating: class -->
-          <a href="simulasi.html" class="absolute -bottom-5 left-6 right-6 flex items-center gap-3 rounded-2xl border border-emerald-200/70 bg-white/90 p-3.5 shadow-xl backdrop-blur-md">
+          <a href="simulasi.html" class="hero-float absolute -bottom-5 left-6 right-6 flex items-center gap-3 rounded-2xl border border-emerald-200/70 bg-white/90 p-3.5 shadow-xl backdrop-blur-md">
             <div class="relative flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-gradient-to-br from-teal-400 to-emerald-700 text-white">
               <i data-lucide="box" class="h-5 w-5"></i>
               <span class="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-white bg-emerald-400"></span>

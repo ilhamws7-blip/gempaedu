@@ -47,7 +47,7 @@
       }
     };
   </script>
-  <script>try{var t=localStorage.getItem("gempa_theme_v1");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <script>try{var t=localStorage.getItem("gempa_theme_v1"),m={forest:"emerald",midnight:"sage",paper:"deep"};if(m[t]){t=m[t];localStorage.setItem("gempa_theme_v1",t)}if(t!=="emerald"&&t!=="sage"&&t!=="deep")t="emerald";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","emerald")}</script>
   <link rel="stylesheet" href="assets/css/styles.css" />
   <link rel="stylesheet" href="assets/css/themes.css" />
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>

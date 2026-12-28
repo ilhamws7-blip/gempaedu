@@ -58,7 +58,7 @@
   }
 
   function avatar(name, color) {
-    return '<span class="flex h-7 w-7 flex-none items-center justify-center rounded-full text-[9.5px] font-extrabold text-white" style="background:' + color + '">' + ui.initials(name) + "</span>";
+    return '<span class="flex h-7 w-7 flex-none items-center justify-center rounded-full text-[9.5px] font-extrabold text-white" style="background:' + color + ";color:" + ui.readableText(color) + '">' + ui.initials(name) + "</span>";
   }
 
   function truncate(text, max) {

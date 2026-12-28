@@ -158,7 +158,7 @@
       var li = document.createElement("li");
       li.className = "group flex cursor-pointer items-start gap-3 rounded-xl border border-transparent px-2.5 py-2 transition hover:border-emerald-200 hover:bg-emerald-50/60";
       li.innerHTML =
-        '<span class="mt-0.5 flex h-7 w-9 flex-none items-center justify-center rounded-lg text-[11px] font-extrabold text-white" style="background:' + magColor(q.mag) + '">M' + q.mag.toFixed(1) + "</span>" +
+        '<span class="mt-0.5 flex h-7 w-9 flex-none items-center justify-center rounded-lg text-[11px] font-extrabold text-white" style="background:' + magColor(q.mag) + ";color:" + window.GempaUI.readableText(magColor(q.mag)) + '">M' + q.mag.toFixed(1) + "</span>" +
         '<span class="min-w-0 flex-1">' +
         '<span class="block truncate text-[11.5px] font-bold text-navy-900">' + q.wilayah + "</span>" +
         '<span class="block text-[10.5px] text-slate-500">' + q.when + " · " + (q.depth != null ? q.depth + " km" : "kedalaman -") + (illustration ? " · ilustrasi" : "") + "</span>" +

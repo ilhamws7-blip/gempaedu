@@ -181,7 +181,7 @@
       var isTeacher = char.role === "GURU";
       return (
         '<div data-char="' + char.id + '" class="roster-item flex items-center gap-2.5 rounded-lg px-2 py-1.5 transition">' +
-          '<span class="flex h-7 w-7 flex-none items-center justify-center rounded-full text-[10px] font-extrabold text-white ring-2 ring-white" style="background:' + (char.color || "#059669") + '">' + window.GempaUI.initials(char.name) + "</span>" +
+          '<span class="flex h-7 w-7 flex-none items-center justify-center rounded-full text-[10px] font-extrabold text-white ring-2 ring-white" style="background:' + (char.color || "#059669") + ";color:" + window.GempaUI.readableText(char.color || "#059669") + '">' + window.GempaUI.initials(char.name) + "</span>" +
           '<div class="min-w-0 flex-1">' +
             '<p class="truncate text-[11.5px] font-bold text-slate-700">' + char.name + "</p>" +
             '<p class="text-[9.5px] ' + (isTeacher ? "text-amber-600" : "text-slate-500") + '">' + (isTeacher ? "Guru" : "Siswa") + "</p>" +
