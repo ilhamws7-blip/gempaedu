@@ -33,6 +33,36 @@
     }).join("");
   }
 
+  /* Pita songket: foto asli 360x97 ditampilkan utuh (tinggi 48px, lebar ikut rasio).
+     Jumlah tile dihitung agar dua "set" selalu lebih lebar dari layar (tanpa celah). */
+  var BATIK_SRC = "assets/img/batik-sumsel.png";
+  var BATIK_TILE_W = 178.2;
+  var BATIK_SPEED = 46; // px per detik, pelan dan nyaman
+
+  function batikPerSet() {
+    var viewport = Math.max(
+      window.innerWidth || 0,
+      (window.screen && window.screen.width) || 0,
+      1920
+    );
+    return Math.max(8, Math.ceil(viewport / BATIK_TILE_W) + 2);
+  }
+
+  function batikTiles() {
+    var perSet = batikPerSet();
+    var html = "";
+    var i;
+    for (i = 0; i < perSet * 2; i++) {
+      html += '<img src="' + BATIK_SRC + '" class="batik-tile" alt="" decoding="async" />';
+    }
+    return html;
+  }
+
+  function batikDuration() {
+    var seconds = Math.max(28, Math.round((batikPerSet() * BATIK_TILE_W) / BATIK_SPEED));
+    return seconds + "s";
+  }
+
   function headerTemplate() {
     return (
       '<a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-blue-800">Lewati ke konten</a>' +
@@ -56,19 +86,8 @@
       "</div>" +
       /* Pita songket Sumatera Selatan — tipis, berjalan, di paling atas halaman */
       '<div class="batik-topbar" aria-hidden="true">' +
-        '<div class="batik-track batik-track-sm">' +
-          '<img src="assets/img/batik-sumsel.jpg" class="batik-tile" alt="" />' +
-          '<img src="assets/img/batik-sumsel.jpg" class="batik-tile" alt="" />' +
-          '<img src="assets/img/batik-sumsel.jpg" class="batik-tile" alt="" />' +
-          '<img src="assets/img/batik-sumsel.jpg" class="batik-tile" alt="" />' +
-          '<img src="assets/img/batik-sumsel.jpg" class="batik-tile" alt="" />' +
-          '<img src="assets/img/batik-sumsel.jpg" class="batik-tile" alt="" />' +
-          '<img src="assets/img/batik-sumsel.jpg" class="batik-tile" alt="" />' +
-          '<img src="assets/img/batik-sumsel.jpg" class="batik-tile" alt="" />' +
-          '<img src="assets/img/batik-sumsel.jpg" class="batik-tile" alt="" />' +
-          '<img src="assets/img/batik-sumsel.jpg" class="batik-tile" alt="" />' +
-          '<img src="assets/img/batik-sumsel.jpg" class="batik-tile" alt="" />' +
-          '<img src="assets/img/batik-sumsel.jpg" class="batik-tile" alt="" />' +
+        '<div class="batik-track batik-track-sm" style="animation-duration:' + batikDuration() + '">' +
+          batikTiles() +
         "</div>" +
       "</div>" +
       '<nav class="site-nav sticky top-0 z-50 border-b border-slate-200/70 bg-white/70 backdrop-blur-2xl saturate-150">' +
